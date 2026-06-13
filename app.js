@@ -492,32 +492,108 @@ function pointInsideBounds(point) {
   return point.longitude >= b.west && point.longitude <= b.east && point.latitude >= b.south && point.latitude <= b.north;
 }
 
+// Pixels-per-user-unit for the current viewBox width, accounting for the SVG's
+// xMidYMid-meet letterboxing inside the (possibly differently shaped) element.
+function fitScale(rect, width) {
+  const height = width * MAP_HEIGHT / MAP_WIDTH;
+  return Math.min(rect.width / width, rect.height / height);
+}
+
 function wireMapInteraction() {
   svg.tabIndex = 0;
+  const pointers = new Map(); // pointerId -> { x, y } in client pixels
+  let mode = "none";          // "none" | "pan" | "pinch"
+  let moved = false;          // a drag/pinch happened, so this is not a tap
+  let pan = null;             // { cx, cy, view, scale }
+  let pinch = null;           // { startDist, anchorWorld, rect, startWidth }
+
+  const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const midpoint = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+
+  function startPan(client) {
+    const rect = svg.getBoundingClientRect();
+    pan = { cx: client.x, cy: client.y, view: { ...state.viewBox }, scale: fitScale(rect, state.viewBox.width) };
+    mode = "pan";
+  }
+
+  function startPinch() {
+    const [a, b] = [...pointers.values()];
+    const mid = midpoint(a, b);
+    pinch = {
+      startDist: Math.max(1, distance(a, b)),
+      anchorWorld: clientToSvg(mid.x, mid.y),
+      rect: svg.getBoundingClientRect(),
+      startWidth: state.viewBox.width
+    };
+    mode = "pinch";
+    moved = true;
+  }
+
   svg.addEventListener("pointerdown", event => {
-    svg.setPointerCapture(event.pointerId);
-    const point = clientToSvg(event.clientX, event.clientY);
-    state.pointer = { id: event.pointerId, x: point.x, y: point.y, view: { ...state.viewBox } };
-    state.moved = false;
-  });
-  svg.addEventListener("pointermove", event => {
-    if (!state.pointer || state.pointer.id !== event.pointerId) return;
-    const point = clientToSvg(event.clientX, event.clientY);
-    const dx = point.x - state.pointer.x, dy = point.y - state.pointer.y;
-    if (Math.hypot(dx, dy) > state.viewBox.width * 0.008) state.moved = true;
-    if (state.moved) setViewBox({ ...state.pointer.view, x: state.pointer.view.x - dx, y: state.pointer.view.y - dy });
-  });
-  svg.addEventListener("pointerup", event => {
-    if (!state.pointer || state.pointer.id !== event.pointerId) return;
-    const point = clientToSvg(event.clientX, event.clientY);
-    if (!state.moved) {
-      const location = unproject(point.x, point.y);
-      zoomToPoint(project(location.longitude, location.latitude));
-      renderCandidates(location, "map");
+    try { svg.setPointerCapture(event.pointerId); } catch { /* ignore */ }
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointers.size === 1) {
+      moved = false;
+      startPan({ x: event.clientX, y: event.clientY });
+    } else if (pointers.size === 2) {
+      startPinch();
     }
-    state.pointer = null;
   });
-  svg.addEventListener("pointercancel", () => { state.pointer = null; });
+
+  svg.addEventListener("pointermove", event => {
+    const tracked = pointers.get(event.pointerId);
+    if (!tracked) return;
+    tracked.x = event.clientX;
+    tracked.y = event.clientY;
+
+    if (mode === "pinch" && pointers.size >= 2) {
+      const [a, b] = [...pointers.values()];
+      const mid = midpoint(a, b);
+      const newWidth = pinch.startWidth * (pinch.startDist / Math.max(1, distance(a, b)));
+      const height = newWidth * MAP_HEIGHT / MAP_WIDTH;
+      const scale = Math.min(pinch.rect.width / newWidth, pinch.rect.height / height);
+      const offsetX = (pinch.rect.width - newWidth * scale) / 2;
+      const offsetY = (pinch.rect.height - height * scale) / 2;
+      // Keep the world point that was under the fingers anchored under them.
+      setViewBox({
+        x: pinch.anchorWorld.x - (mid.x - pinch.rect.left - offsetX) / scale,
+        y: pinch.anchorWorld.y - (mid.y - pinch.rect.top - offsetY) / scale,
+        width: newWidth
+      });
+      return;
+    }
+
+    if (mode === "pan" && pointers.size === 1) {
+      const dx = event.clientX - pan.cx;
+      const dy = event.clientY - pan.cy;
+      if (Math.hypot(dx, dy) > 8) moved = true;
+      if (moved) setViewBox({ x: pan.view.x - dx / pan.scale, y: pan.view.y - dy / pan.scale, width: pan.view.width });
+    }
+  });
+
+  function releasePointer(event, allowTap) {
+    if (!pointers.delete(event.pointerId)) return;
+    if (pointers.size === 1) {
+      // Dropped from two fingers to one: resume panning without a jump, and keep
+      // moved=true so lifting the last finger does not register as a tap.
+      const [only] = [...pointers.values()];
+      startPan(only);
+      moved = true;
+    } else if (pointers.size === 0) {
+      const wasTap = allowTap && mode === "pan" && !moved;
+      mode = "none";
+      if (wasTap) {
+        const point = clientToSvg(event.clientX, event.clientY);
+        const location = unproject(point.x, point.y);
+        zoomToPoint(project(location.longitude, location.latitude));
+        renderCandidates(location, "map");
+      }
+    }
+  }
+
+  svg.addEventListener("pointerup", event => releasePointer(event, true));
+  svg.addEventListener("pointercancel", event => releasePointer(event, false));
+
   svg.addEventListener("wheel", event => {
     event.preventDefault();
     zoom(event.deltaY > 0 ? 1.18 : 0.84, clientToSvg(event.clientX, event.clientY));
