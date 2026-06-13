@@ -108,3 +108,92 @@ function filterAndRank(userLat, userLng, activeZones) {
     .sort((a, b) => a.distance - b.distance)
     .slice(0, 5);
 }
+
+// --- Step 4: renderResults(list) + zone checkbox live listeners (appends only; uses existing ZONE_COLORS, TARIFFS, filterAndRank, loadZones) ---
+// Minimal supporting state for live checkbox test in this step (full button-driven user pos in Step 5)
+let currentUserLat = 45.753;
+let currentUserLng = 21.225;
+
+function getActiveZones() {
+  const checkboxes = document.querySelectorAll('input[id^="zone-"]');
+  const active = [];
+  checkboxes.forEach(cb => {
+    if (cb.checked) active.push(cb.value);
+  });
+  return active;
+}
+
+function updateResultsHeader(activeZones) {
+  const span = document.querySelector('.mb-6 h2 span');
+  if (!span) return;
+  const activeCount = zones.filter(z => activeZones.includes(z.zone)).length;
+  span.textContent = `(${activeCount} of 312 segments)`;
+}
+
+function renderResults(list) {
+  const container = document.getElementById('results');
+  if (!container) {
+    console.warn('No #results container found');
+    return;
+  }
+  container.innerHTML = '';
+  if (!Array.isArray(list) || list.length === 0) {
+    container.innerHTML = '<div class="text-sm text-slate-500">No results for the selected zones near this location.</div>';
+    return;
+  }
+  list.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'result-card';
+    const zone = item.zone;
+    const zoneLabelMap = { "0": "Verde (0)", "I": "Roșie (I)", "II": "Galbenă (II)", "III": "Albastră (III)" };
+    const zoneLabel = zoneLabelMap[zone] || `Zona ${zone}`;
+    const distM = Math.round((item.distance || 0) * 1000);
+    const walkMin = Math.max(1, Math.round(distM / (5000 / 60)));
+    const tariffStr = TARIFFS[zone] ? `≈ ${TARIFFS[zone]} (confirm on timpark.ro)` : '';
+    const mapsQuery = encodeURIComponent(`${item.street}, Timișoara`);
+    const mapsLink = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+    // Use ZONE_COLORS for badge color + .zone-badge class (from styles.css) for padding/border/etc.
+    const badgeStyle = `background-color:${ZONE_COLORS[zone]};color:${zone === 'II' ? '#1f2937' : '#ffffff'}`;
+    card.innerHTML = `
+      <span class="zone-badge" style="${badgeStyle}">${zoneLabel}</span>
+      <span class="street">${item.street}</span>
+      <div class="meta">${item.spots} spots • ${distM} m (≈ ${walkMin} min walk)</div>
+      <div class="meta">${tariffStr}</div>
+      <div class="actions">
+        <a href="${mapsLink}" target="_blank" rel="noopener noreferrer">Open in Google Maps →</a>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function attachZoneListeners() {
+  const checkboxes = document.querySelectorAll('input[id^="zone-"]');
+  checkboxes.forEach(cb => {
+    cb.addEventListener('change', onZoneFilterChange);
+  });
+}
+
+function onZoneFilterChange() {
+  const activeZones = getActiveZones();
+  const top5 = filterAndRank(currentUserLat, currentUserLng, activeZones);
+  renderResults(top5);
+  updateResultsHeader(activeZones);
+}
+
+// Bootstrap: load zones, attach listeners, do initial render with hardcoded center (for Step 4 checkbox test).
+// If <script src="app.js"> added at end of body, or injected, this handles readyState for manual test.
+async function initRenderAndListeners() {
+  await loadZones();
+  attachZoneListeners();
+  const activeZones = getActiveZones();
+  const top5 = filterAndRank(currentUserLat, currentUserLng, activeZones);
+  renderResults(top5);
+  updateResultsHeader(activeZones);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initRenderAndListeners);
+} else {
+  initRenderAndListeners();
+}
