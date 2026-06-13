@@ -41,6 +41,11 @@ function haversine(lat1, lon1, lat2, lon2) {
 
 let zones = [];
 
+// Task 4 map state (declared early to avoid TDZ in render wrapper + sync paths; populated on demand)
+let mapInstance = null;
+let lastTop5 = [];
+let markersLayer = null;
+
 async function geocodeAddress(address) {
   try {
     if (!address || typeof address !== 'string' || address.trim() === '') {
@@ -166,6 +171,19 @@ function renderResults(list) {
     container.appendChild(card);
   });
 }
+
+// Task 4 Step 2 wrapper (inserted after renderResults def, before later code): 
+// ensures lastTop5 + conditional updateMap + card handlers on EVERY renderResults call 
+// (from initial, zone filters, Find, location) without modifying prior function bodies.
+const _origRenderResults = renderResults;
+renderResults = function(list) {
+  _origRenderResults(list);
+  lastTop5 = Array.isArray(list) ? list.slice() : [];
+  if (typeof attachCardClickHandlers === 'function') attachCardClickHandlers();
+  if (typeof isMapVisible === 'function' && isMapVisible() && mapInstance) {
+    if (typeof updateMap === 'function') updateMap(lastTop5, { lat: currentUserLat, lng: currentUserLng });
+  }
+};
 
 function attachZoneListeners() {
   const checkboxes = document.querySelectorAll('input[id^="zone-"]');
@@ -329,4 +347,203 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', wireFindAndLocationHandlers);
 } else {
   wireFindAndLocationHandlers();
+}
+
+// --- Task 4 Step 2: lazy Leaflet init + updateMap (appended only; prior fns not edited except render wrapper inserted earlier for hooks) ---
+// Uses existing: ZONE_COLORS, currentUserLat/Lng, getActiveZones, filterAndRank, renderResults (via wrapper), onZoneFilterChange path etc.
+// CDN: unpkg leaflet@1.9.4 . Lazy load only on first Show map. Sync both ways + filter updates.
+
+function loadLeaflet() {
+  return new Promise((resolve, reject) => {
+    if (window.L) {
+      resolve(window.L);
+      return;
+    }
+    // Inject Leaflet CSS
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    document.head.appendChild(link);
+    // Inject script, wait for load
+    const script = document.createElement('script');
+    script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    script.onload = () => resolve(window.L);
+    script.onerror = () => reject(new Error('Leaflet CDN load failed'));
+    document.head.appendChild(script);
+  });
+}
+
+function isMapVisible() {
+  const mapDiv = document.getElementById('map');
+  if (!mapDiv) return false;
+  return !mapDiv.classList.contains('hidden') && mapDiv.style.display !== 'none';
+}
+
+function initMap() {
+  if (mapInstance) return;
+  const container = document.getElementById('map');
+  if (!container) return;
+  // Center on current (or default) user pos
+  const lat = (typeof currentUserLat === 'number') ? currentUserLat : 45.753;
+  const lng = (typeof currentUserLng === 'number') ? currentUserLng : 21.225;
+  mapInstance = L.map('map', {
+    zoomControl: true
+  }).setView([lat, lng], 15);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(mapInstance);
+  // Layer group for easy clear of user+result markers (tiles stay)
+  markersLayer = L.layerGroup().addTo(mapInstance);
+  // Fix sizing after container becomes visible
+  setTimeout(() => {
+    if (mapInstance) mapInstance.invalidateSize();
+  }, 60);
+}
+
+function updateMap(top5, userPos) {
+  if (!mapInstance || !markersLayer || !window.L) return;
+  markersLayer.clearLayers();
+  // User pin (distinct default marker)
+  if (userPos && typeof userPos.lat === 'number' && typeof userPos.lng === 'number') {
+    const u = L.marker([userPos.lat, userPos.lng]).addTo(markersLayer);
+    u.bindPopup('<strong>Your location</strong>');
+  }
+  // Up to 5 colored circle markers using ZONE_COLORS
+  (top5 || []).forEach((item) => {
+    if (typeof item.lat !== 'number' || typeof item.lng !== 'number') return;
+    const fill = ZONE_COLORS[item.zone] || '#64748b';
+    const cm = L.circleMarker([item.lat, item.lng], {
+      radius: 8,
+      fillColor: fill,
+      color: '#fff',
+      weight: 2,
+      fillOpacity: 0.9
+    }).addTo(markersLayer);
+    cm.item = item; // store for click sync
+    const d = (item.distance != null) ? ` • ~${Math.round(item.distance * 1000)} m` : '';
+    cm.bindPopup(`${item.street || 'Parking'}<br>Zone ${item.zone}${d}`);
+    cm.on('click', () => {
+      highlightResultCard(item);
+    });
+  });
+}
+
+function highlightResultCard(item) {
+  // clear previous highlight rings
+  document.querySelectorAll('#results .result-card').forEach(c => {
+    c.classList.remove('ring-2', 'ring-offset-2', 'ring-slate-400');
+  });
+  const cards = document.querySelectorAll('#results .result-card');
+  for (const card of cards) {
+    const s = card.querySelector('.street');
+    if (s && item.street && s.textContent.trim() === item.street.trim()) {
+      card.classList.add('ring-2', 'ring-offset-2', 'ring-slate-400');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      setTimeout(() => card.classList.remove('ring-2', 'ring-offset-2', 'ring-slate-400'), 1600);
+      break;
+    }
+  }
+}
+
+function attachCardClickHandlers() {
+  const cards = document.querySelectorAll('#results .result-card');
+  cards.forEach(card => {
+    if (card.dataset.mapSynced === '1') return;
+    card.dataset.mapSynced = '1';
+    card.addEventListener('click', () => {
+      if (!isMapVisible() || !mapInstance || !markersLayer) return;
+      const s = card.querySelector('.street');
+      const street = s ? s.textContent.trim() : '';
+      if (!street) return;
+      let match = null;
+      markersLayer.eachLayer(l => {
+        if (l.item && l.item.street && l.item.street.trim() === street) {
+          match = l;
+        }
+      });
+      if (match) {
+        mapInstance.flyTo([match.item.lat, match.item.lng], 16, { duration: 0.4 });
+        match.openPopup();
+      }
+    });
+  });
+}
+
+function computeCurrentTop5() {
+  try {
+    const active = getActiveZones();
+    return filterAndRank(currentUserLat, currentUserLng, active);
+  } catch (e) {
+    return [];
+  }
+}
+
+async function handleMapToggle() {
+  const btn = document.getElementById('toggle-map');
+  const mapDiv = document.getElementById('map');
+  if (!btn || !mapDiv) return;
+  const hidden = mapDiv.classList.contains('hidden') || mapDiv.style.display === 'none';
+  if (hidden) {
+    // Show path
+    mapDiv.classList.remove('hidden');
+    mapDiv.style.display = 'block';
+    btn.textContent = 'Hide map';
+    const needsInit = !mapInstance;
+    if (needsInit) {
+      // Clear only the static placeholder on first init
+      mapDiv.innerHTML = '';
+    }
+    try {
+      if (!window.L) {
+        await loadLeaflet();
+      }
+      if (needsInit) {
+        initMap();
+      } else {
+        setTimeout(() => { if (mapInstance) mapInstance.invalidateSize(); }, 10);
+      }
+      const pos = { lat: currentUserLat, lng: currentUserLng };
+      const list = (lastTop5 && lastTop5.length) ? lastTop5 : computeCurrentTop5();
+      updateMap(list, pos);
+    } catch (err) {
+      console.error('Map init error:', err);
+      mapDiv.innerHTML = '<div class="p-4 text-sm text-red-600">Could not load map (CDN issue?). Try again later.</div>';
+    }
+  } else {
+    // Hide
+    mapDiv.classList.add('hidden');
+    mapDiv.style.display = 'none';
+    btn.textContent = 'Show map';
+  }
+}
+
+function wireMapToggle() {
+  const btn = document.getElementById('toggle-map');
+  if (!btn) {
+    console.warn('Task 4: #toggle-map button not found');
+    return;
+  }
+  // Avoid duplicate listeners on re-wire
+  btn.removeEventListener('click', handleMapToggle);
+  btn.addEventListener('click', handleMapToggle);
+}
+
+// Map wiring bootstrap (supports injection and direct load, alongside Step 5)
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    wireMapToggle();
+    // ensure lastTop5 populated for map if initial render used plain before wrapper (defensive)
+    setTimeout(() => {
+      if ((!lastTop5 || lastTop5.length === 0) && typeof computeCurrentTop5 === 'function') {
+        lastTop5 = computeCurrentTop5();
+      }
+    }, 120);
+  });
+} else {
+  wireMapToggle();
+  setTimeout(() => {
+    if ((!lastTop5 || lastTop5.length === 0) && typeof computeCurrentTop5 === 'function') {
+      lastTop5 = computeCurrentTop5();
+    }
+  }, 60);
 }
