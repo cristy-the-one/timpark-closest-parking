@@ -197,3 +197,136 @@ if (document.readyState === 'loading') {
 } else {
   initRenderAndListeners();
 }
+
+// --- Step 5: "Find top 5" and "Use my location" button handlers (appends only) ---
+// Wires against existing #find-btn, #location-btn, #address-input, #results from skeleton.
+// Uses all prior globals/fns: geocodeAddress, currentUserLat/Lng, getActiveZones, filterAndRank, renderResults, updateResultsHeader, attachZoneListeners.
+// Supports both full <script src> load and console-injection for testing.
+
+function wireFindAndLocationHandlers() {
+  const findBtn = document.getElementById('find-btn');
+  const locationBtn = document.getElementById('location-btn');
+  const addressInput = document.getElementById('address-input');
+  const resultsContainer = document.getElementById('results');
+
+  if (!findBtn || !locationBtn || !addressInput) {
+    console.warn('Step 5 wiring: required address/find/location elements not found in DOM');
+    return;
+  }
+
+  // "Find top 5" handler: geocode, store user pos, compute top5 from active zones, render + header, ensure listeners
+  findBtn.addEventListener('click', async () => {
+    const query = (addressInput.value || '').trim();
+    if (!query) {
+      if (resultsContainer) {
+        resultsContainer.innerHTML = '<div class="text-sm text-slate-500">Please enter an address in Timișoara.</div>';
+      } else {
+        console.log('No address entered for Find.');
+      }
+      return;
+    }
+
+    const geo = await geocodeAddress(query);
+    if (!geo) {
+      if (resultsContainer) {
+        resultsContainer.innerHTML = '<div class="text-sm text-red-600">Could not geocode that address. Try e.g. "Piata Victoriei" or "Piata Victoriei, Timisoara".</div>';
+      }
+      console.warn('geocodeAddress returned null for query:', query);
+      return;
+    }
+
+    // Store user position (core requirement)
+    currentUserLat = geo.lat;
+    currentUserLng = geo.lng;
+
+    // Update input with resolved display_name for better UX (full name from Nominatim)
+    if (geo.display_name) {
+      addressInput.value = geo.display_name;
+    }
+
+    const activeZones = getActiveZones();
+    const top5 = filterAndRank(currentUserLat, currentUserLng, activeZones);
+    renderResults(top5);
+    updateResultsHeader(activeZones);
+
+    // Ensure zone filter listeners remain attached (supports re-use after new search)
+    attachZoneListeners();
+  });
+
+  // "Use my location" handler: navigator.geolocation + reverse geocode, then same compute+render path
+  locationBtn.addEventListener('click', () => {
+    if (!navigator.geolocation) {
+      if (resultsContainer) {
+        resultsContainer.innerHTML = '<div class="text-sm text-slate-500">Geolocation is not supported by this browser. Use the address search instead.</div>';
+      }
+      return;
+    }
+
+    if (resultsContainer) {
+      resultsContainer.innerHTML = '<div class="text-sm text-slate-500">Getting your current location...</div>';
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      async (position) => {
+        const { latitude, longitude } = position.coords;
+        currentUserLat = latitude;
+        currentUserLng = longitude;
+
+        // Reverse geocode to get a nice address string for the input (lightweight direct fetch; geocodeAddress is search-only)
+        let resolvedAddress = `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`;
+        try {
+          const revUrl = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&zoom=18&addressdetails=1`;
+          const revResp = await fetch(revUrl, {
+            headers: {
+              'User-Agent': 'TimparkClosestParkingFinder/0.1 (educational project; static client-side app)',
+              'Accept': 'application/json'
+            }
+          });
+          if (revResp.ok) {
+            const revData = await revResp.json();
+            if (revData && revData.display_name) {
+              resolvedAddress = revData.display_name;
+            }
+          }
+        } catch (revErr) {
+          console.error('Reverse geocode (for location) failed:', revErr);
+          // keep numeric fallback
+        }
+
+        addressInput.value = resolvedAddress;
+
+        const activeZones = getActiveZones();
+        const top5 = filterAndRank(currentUserLat, currentUserLng, activeZones);
+        renderResults(top5);
+        updateResultsHeader(activeZones);
+
+        attachZoneListeners();
+      },
+      (error) => {
+        let msg = 'Could not get your location. ';
+        const code = error && error.code;
+        if (code === 1) { // PERMISSION_DENIED
+          msg += 'Location permission was denied. Allow it in browser settings and try again, or search by address.';
+        } else if (code === 2) { // POSITION_UNAVAILABLE
+          msg += 'Location information is unavailable.';
+        } else if (code === 3) { // TIMEOUT
+          msg += 'The request to get location timed out.';
+        } else {
+          msg += 'An unknown error occurred.';
+        }
+        if (resultsContainer) {
+          resultsContainer.innerHTML = `<div class="text-sm text-slate-500">${msg}</div>`;
+        }
+        console.error('Geolocation getCurrentPosition error:', error);
+      }
+    );
+  });
+}
+
+// Wire the Step 5 handlers (alongside the existing bootstrap which already handles initRenderAndListeners).
+// This supports both DOMContentLoaded and post-load / injection scenarios.
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', wireFindAndLocationHandlers);
+} else {
+  wireFindAndLocationHandlers();
+}
