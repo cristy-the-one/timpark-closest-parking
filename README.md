@@ -19,6 +19,15 @@ The app uses only `index.html`, `styles.css`, `app.js`, and files in `data/`. It
 
 You can double-click `index.html` and use the full map under `file://`. The runtime data is loaded through the local classic script `data/timpark_data.js`, avoiding browser restrictions on `fetch()` from local files. Static hosting also works.
 
+## Install as an app (offline)
+
+When served over HTTPS (for example GitHub Pages), the app is a Progressive Web App. A service worker (`sw.js`) precaches the shell and all data, so after the first online visit it loads instantly and works with no connection.
+
+- iPhone (Safari): open the URL, then Share → **Add to Home Screen**.
+- Android (Chrome): use the **Install app** prompt or the menu.
+
+To regenerate icons after editing the marker design, run `node build-icons.mjs`. After changing any cached file, bump `CACHE_VERSION` in `sw.js` so clients pick up the update.
+
 ## Data
 
 - `data/timpark_zone_streets.csv`: Timpark street/index catalog collected from the public Timpark map.
