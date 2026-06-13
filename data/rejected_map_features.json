@@ -1,0 +1,2270 @@
+[
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Gării",
+    "osm_id": "24285383",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Eftimie Murgu",
+    "osm_id": "24386735",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Bisericii",
+    "osm_id": "24387866",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Strada Academician Remus Răduleț",
+    "osm_id": "24598177",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2617
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Paris",
+    "osm_id": "24605262",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Paris",
+    "osm_id": "24605266",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Tudor Vladimirescu",
+    "osm_id": "24605448",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada București",
+    "osm_id": "24661969",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Mareșal Averescu",
+    "osm_id": "24675534",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Strada Dunărea",
+    "osm_id": "24891586",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 1835
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "24902461",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 3716
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Nicolae Bălcescu",
+    "osm_id": "25352034",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Bisericii",
+    "osm_id": "25374834",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Bisericii",
+    "osm_id": "25376373",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Oituz",
+    "osm_id": "25410603",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Gării",
+    "osm_id": "25535812",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Cetinei",
+    "osm_id": "25544860",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Oituz",
+    "osm_id": "25994280",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Bisericii",
+    "osm_id": "26429953",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Nera",
+    "osm_id": "26502783",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Uranus",
+    "osm_id": "28337036",
+    "names": 1,
+    "indexes": 2
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Aștrilor",
+    "osm_id": "28337057",
+    "names": 1,
+    "indexes": 2
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Gării",
+    "osm_id": "28744953",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Dunărea",
+    "osm_id": "28831603",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Eroilor",
+    "osm_id": "30798165",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Intrarea Martir Ianoș Paris",
+    "osm_id": "31956279",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2260
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Bartók Béla",
+    "osm_id": "38535353",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Bartók Béla",
+    "osm_id": "38535400",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Bartók Béla",
+    "osm_id": "38535401",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "40123337",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 3100
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Semenic",
+    "osm_id": "48535570",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Semenic",
+    "osm_id": "48535572",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Strada Academician Remus Răduleț",
+    "osm_id": "55062969",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2887
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Gării",
+    "osm_id": "73623638",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Strada Academician Remus Răduleț",
+    "osm_id": "87243648",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2588
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Lacului",
+    "osm_id": "92505316",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Lacului",
+    "osm_id": "92840744",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Mihai Eminescu",
+    "osm_id": "97942181",
+    "names": 2,
+    "indexes": 3
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Nicolae Bălcescu",
+    "osm_id": "97943031",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Strada Dunărea",
+    "osm_id": "97943443",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2641
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Eroilor",
+    "osm_id": "97943883",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Eroilor",
+    "osm_id": "97943884",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Eroilor",
+    "osm_id": "97943885",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Semenic",
+    "osm_id": "98149813",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "implausible-many-to-one",
+    "osm_name": "Strada a I-a",
+    "osm_id": "104882910",
+    "names": 290,
+    "indexes": 36
+  },
+  {
+    "reason": "implausible-many-to-one",
+    "osm_name": "Strada a I-a",
+    "osm_id": "104882934",
+    "names": 290,
+    "indexes": 36
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Bisericii",
+    "osm_id": "105015221",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Lacului",
+    "osm_id": "105015225",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Teiului",
+    "osm_id": "111647998",
+    "names": 2,
+    "indexes": 2
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada George Coșbuc",
+    "osm_id": "121228527",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Dunărea",
+    "osm_id": "124434657",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Semenic",
+    "osm_id": "124435715",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Daliei",
+    "osm_id": "127716715",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Oituz",
+    "osm_id": "127720964",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada București",
+    "osm_id": "156267314",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Tisa",
+    "osm_id": "156267321",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Dunărea",
+    "osm_id": "156267336",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Aradului",
+    "osm_id": "189263647",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 3239
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Aradului",
+    "osm_id": "189263648",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 3253
+  },
+  {
+    "reason": "implausible-many-to-one",
+    "osm_name": "Strada V",
+    "osm_id": "193282836",
+    "names": 287,
+    "indexes": 36
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Bartók Béla",
+    "osm_id": "196690207",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Bartók Béla",
+    "osm_id": "196690209",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Torontalului",
+    "osm_id": "197066332",
+    "names": 1,
+    "indexes": 3,
+    "zone_distance_m": 3381
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Torontalului",
+    "osm_id": "197066333",
+    "names": 1,
+    "indexes": 3,
+    "zone_distance_m": 2797
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Torontalului",
+    "osm_id": "197066342",
+    "names": 1,
+    "indexes": 3,
+    "zone_distance_m": 2884
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Torontalului",
+    "osm_id": "197159597",
+    "names": 1,
+    "indexes": 3,
+    "zone_distance_m": 4035
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Torontalului",
+    "osm_id": "197159599",
+    "names": 1,
+    "indexes": 3,
+    "zone_distance_m": 4279
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Torontalului",
+    "osm_id": "197159603",
+    "names": 1,
+    "indexes": 3,
+    "zone_distance_m": 3820
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Torontalului",
+    "osm_id": "197172640",
+    "names": 1,
+    "indexes": 3,
+    "zone_distance_m": 2844
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Torontalului",
+    "osm_id": "197172645",
+    "names": 1,
+    "indexes": 3,
+    "zone_distance_m": 2797
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Torontalului",
+    "osm_id": "197172649",
+    "names": 1,
+    "indexes": 3,
+    "zone_distance_m": 2870
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Torontalului",
+    "osm_id": "197172652",
+    "names": 1,
+    "indexes": 3,
+    "zone_distance_m": 3509
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Torontalului",
+    "osm_id": "197172654",
+    "names": 1,
+    "indexes": 3,
+    "zone_distance_m": 4055
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Torontalului",
+    "osm_id": "197172658",
+    "names": 1,
+    "indexes": 3,
+    "zone_distance_m": 3436
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Torontalului",
+    "osm_id": "197172660",
+    "names": 1,
+    "indexes": 3,
+    "zone_distance_m": 3820
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Semenic",
+    "osm_id": "198090828",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Dunărea",
+    "osm_id": "198277201",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Dunărea",
+    "osm_id": "198277202",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Intrarea Romulus Maritescu",
+    "osm_id": "207509905",
+    "names": 1,
+    "indexes": 2,
+    "zone_distance_m": 4757
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Zânelor",
+    "osm_id": "213627142",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Tineretului",
+    "osm_id": "217696130",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Oituz",
+    "osm_id": "217736676",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Gării",
+    "osm_id": "217739772",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Doinei",
+    "osm_id": "217901119",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Stelelor",
+    "osm_id": "217901338",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Piatra Craiului",
+    "osm_id": "218018023",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Magura",
+    "osm_id": "218018035",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Magura",
+    "osm_id": "218018047",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Timiș",
+    "osm_id": "218018117",
+    "names": 2,
+    "indexes": 2
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Daliei",
+    "osm_id": "218414850",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Sirius",
+    "osm_id": "219150964",
+    "names": 1,
+    "indexes": 2
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Gării",
+    "osm_id": "219154110",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Brândușei",
+    "osm_id": "221946535",
+    "names": 1,
+    "indexes": 2
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Holdelor",
+    "osm_id": "230601116",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Daliei",
+    "osm_id": "230747591",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Daliei",
+    "osm_id": "231064330",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Piatra Craiului",
+    "osm_id": "231505223",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Timiș",
+    "osm_id": "239866377",
+    "names": 2,
+    "indexes": 2
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Moților",
+    "osm_id": "250002116",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Meziad",
+    "osm_id": "321356925",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Ghirlandei",
+    "osm_id": "321357295",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Salcâmilor",
+    "osm_id": "321579310",
+    "names": 1,
+    "indexes": 2
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Ludwig van Beethoven",
+    "osm_id": "340866202",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Dunărea",
+    "osm_id": "376302326",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Strada Dunărea",
+    "osm_id": "376302327",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 4846
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Izlaz",
+    "osm_id": "376428555",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Ady Endre",
+    "osm_id": "376638105",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Transilvania",
+    "osm_id": "404808115",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Argeș",
+    "osm_id": "412210229",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Gării",
+    "osm_id": "421349503",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Recoltei",
+    "osm_id": "439465703",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "541442731",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 3716
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "541442736",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2913
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "541442738",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2845
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "541442744",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2248
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Arieș",
+    "osm_id": "545672157",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Teiului",
+    "osm_id": "575887850",
+    "names": 2,
+    "indexes": 2
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Intrarea Doinei",
+    "osm_id": "599671317",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Bulevardul Liviu Rebreanu",
+    "osm_id": "600088244",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 5289
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Cornelia",
+    "osm_id": "650751352",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Torontalului",
+    "osm_id": "660593148",
+    "names": 1,
+    "indexes": 3,
+    "zone_distance_m": 2848
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada București",
+    "osm_id": "661092293",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Strada București",
+    "osm_id": "661092294",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 4371
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Gării",
+    "osm_id": "661092305",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Bulevardul Sudului",
+    "osm_id": "663216331",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Bulevardul Liviu Rebreanu",
+    "osm_id": "668205995",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2065
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Bulevardul Liviu Rebreanu",
+    "osm_id": "668206005",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2060
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Bulevardul Liviu Rebreanu",
+    "osm_id": "668206007",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 1917
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Bulevardul Liviu Rebreanu",
+    "osm_id": "668206008",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2073
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Bulevardul Liviu Rebreanu",
+    "osm_id": "668206009",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2060
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Bulevardul Liviu Rebreanu",
+    "osm_id": "668206010",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 1913
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Bulevardul Liviu Rebreanu",
+    "osm_id": "668206011",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2052
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Bulevardul Liviu Rebreanu",
+    "osm_id": "668206013",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 1911
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Bulevardul Liviu Rebreanu",
+    "osm_id": "668206014",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 1926
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Cetinei",
+    "osm_id": "668888733",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Bisericii",
+    "osm_id": "668936348",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Lacului",
+    "osm_id": "670267862",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Brândușei",
+    "osm_id": "670267865",
+    "names": 1,
+    "indexes": 2
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Luceafărul",
+    "osm_id": "670267879",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Elena",
+    "osm_id": "686194187",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Miorița",
+    "osm_id": "686194189",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Aradului",
+    "osm_id": "692987047",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2029
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Aradului",
+    "osm_id": "694133393",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 3577
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Aradului",
+    "osm_id": "694133394",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 3372
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Aradului",
+    "osm_id": "694133395",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2790
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Aradului",
+    "osm_id": "694133396",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2994
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Aradului",
+    "osm_id": "694133399",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 3058
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Liviu Rebreanu",
+    "osm_id": "700373845",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Liviu Rebreanu",
+    "osm_id": "700425888",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Semenic",
+    "osm_id": "700436080",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Aurel Vlaicu",
+    "osm_id": "700900062",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Henri Coandă",
+    "osm_id": "700900063",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Daliei",
+    "osm_id": "700952236",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Aradului",
+    "osm_id": "700959522",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 3677
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Aradului",
+    "osm_id": "700959523",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 3677
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Gării",
+    "osm_id": "701120327",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Miorița",
+    "osm_id": "713278451",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "717757549",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 4707
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "717757550",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 4708
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Bulevardul Liviu Rebreanu",
+    "osm_id": "718480869",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2066
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Bulevardul Liviu Rebreanu",
+    "osm_id": "718480870",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2402
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Izlaz",
+    "osm_id": "751926934",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Aleea Platanilor",
+    "osm_id": "751951015",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Aleea Platanilor",
+    "osm_id": "751951016",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "793480077",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2724
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "793480080",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 3067
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "793481294",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 3708
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "795897536",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 3670
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Dacilor",
+    "osm_id": "805304376",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Strada Daliei",
+    "osm_id": "810890321",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2680
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Astrilor",
+    "osm_id": "823459728",
+    "names": 1,
+    "indexes": 2
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Tineretului",
+    "osm_id": "823478129",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "852425796",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 3709
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Torontalului",
+    "osm_id": "852734767",
+    "names": 1,
+    "indexes": 3,
+    "zone_distance_m": 4813
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Torontalului",
+    "osm_id": "852735519",
+    "names": 1,
+    "indexes": 3,
+    "zone_distance_m": 4783
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Torontalului",
+    "osm_id": "852735520",
+    "names": 1,
+    "indexes": 3,
+    "zone_distance_m": 4619
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Torontalului",
+    "osm_id": "852739789",
+    "names": 1,
+    "indexes": 3,
+    "zone_distance_m": 3265
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Torontalului",
+    "osm_id": "852739790",
+    "names": 1,
+    "indexes": 3,
+    "zone_distance_m": 3342
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Torontalului",
+    "osm_id": "852739791",
+    "names": 1,
+    "indexes": 3,
+    "zone_distance_m": 2921
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Bartók Béla",
+    "osm_id": "853712294",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Bartók Béla",
+    "osm_id": "853718051",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Bartók Béla",
+    "osm_id": "853718052",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Bartók Béla",
+    "osm_id": "853718671",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Bartók Béla",
+    "osm_id": "853718673",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Strada Academician Remus Răduleț",
+    "osm_id": "855770746",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2601
+  },
+  {
+    "reason": "implausible-many-to-one",
+    "osm_name": "Strada a V-a",
+    "osm_id": "863395543",
+    "names": 260,
+    "indexes": 36
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Mărăști",
+    "osm_id": "882988661",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Mărăști",
+    "osm_id": "882988664",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Ulmului",
+    "osm_id": "887684404",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Ulmului",
+    "osm_id": "887684408",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Bartok Bela",
+    "osm_id": "906188912",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Strada Academician Remus Răduleț",
+    "osm_id": "919197223",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 3115
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Bulevardul Sudului",
+    "osm_id": "926888696",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Brândușei",
+    "osm_id": "927094904",
+    "names": 1,
+    "indexes": 2
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Nistrului",
+    "osm_id": "927164532",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Teiului",
+    "osm_id": "943808633",
+    "names": 2,
+    "indexes": 2
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Stelelor",
+    "osm_id": "943808634",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Calea Aradului",
+    "osm_id": "953577064",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Brândușei",
+    "osm_id": "964657663",
+    "names": 1,
+    "indexes": 2
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Bulevardul Liviu Rebreanu",
+    "osm_id": "988562091",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "implausible-many-to-one",
+    "osm_name": "Strada a V-a",
+    "osm_id": "991950491",
+    "names": 260,
+    "indexes": 36
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Nera",
+    "osm_id": "993819227",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada București",
+    "osm_id": "995727793",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Andrei",
+    "osm_id": "996953973",
+    "names": 3,
+    "indexes": 3
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Matei",
+    "osm_id": "996953974",
+    "names": 2,
+    "indexes": 2
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Luca",
+    "osm_id": "996953975",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Frunzei",
+    "osm_id": "997179201",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Teiului",
+    "osm_id": "997192545",
+    "names": 2,
+    "indexes": 2
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Romanilor",
+    "osm_id": "1011025001",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Romanilor",
+    "osm_id": "1011025002",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Romanilor",
+    "osm_id": "1011025006",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Remus",
+    "osm_id": "1011025007",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Veveriței",
+    "osm_id": "1025283345",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Nera",
+    "osm_id": "1026475607",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Lacului",
+    "osm_id": "1063568199",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Zânelor",
+    "osm_id": "1067939303",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "1076295940",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 3024
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "1076295941",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2646
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "1076295942",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2944
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "1076295943",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2753
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "1076295944",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2912
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "1076295945",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2844
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "1076295946",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2752
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "1076295947",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2285
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "1076297388",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 1846
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "1076297389",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 1936
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "1076297390",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 1968
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "1076297391",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2139
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "1076297392",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2247
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "1076297393",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2136
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Doinei",
+    "osm_id": "1084584043",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Doinei",
+    "osm_id": "1084584044",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Bulevardul Sudului",
+    "osm_id": "1099819284",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Torontalului",
+    "osm_id": "1106566617",
+    "names": 1,
+    "indexes": 3,
+    "zone_distance_m": 3446
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Torontalului",
+    "osm_id": "1106566618",
+    "names": 1,
+    "indexes": 3,
+    "zone_distance_m": 3624
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Platanilor",
+    "osm_id": "1123457454",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Argeș",
+    "osm_id": "1123461158",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Daliei",
+    "osm_id": "1147029928",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Gării",
+    "osm_id": "1152583875",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Tudor Vladimirescu",
+    "osm_id": "1154035498",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Tudor Vladimirescu",
+    "osm_id": "1154038776",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Sever Bocu",
+    "osm_id": "1154076917",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 1802
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Sever Bocu",
+    "osm_id": "1154076919",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 1802
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Tisa",
+    "osm_id": "1162582513",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Dunărea",
+    "osm_id": "1191914855",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Strada Dunărea",
+    "osm_id": "1191914865",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 4847
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Dunărea",
+    "osm_id": "1191914866",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Strada Dunărea",
+    "osm_id": "1191914868",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 4845
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Dunărea",
+    "osm_id": "1191914869",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Paris",
+    "osm_id": "1203334854",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Mareșal Averescu",
+    "osm_id": "1207365037",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Strada Nera",
+    "osm_id": "1207365038",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2687
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Bulevardul Liviu Rebreanu",
+    "osm_id": "1216279860",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 5261
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Miron Costin",
+    "osm_id": "1220575237",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Uranus",
+    "osm_id": "1223229280",
+    "names": 1,
+    "indexes": 2
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Mareșal Averescu",
+    "osm_id": "1228670146",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Piatra Craiului",
+    "osm_id": "1228680518",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Piatra Craiului",
+    "osm_id": "1228680519",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Ady Endre",
+    "osm_id": "1228680521",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Semenic",
+    "osm_id": "1228680534",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Semenic",
+    "osm_id": "1228680535",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Bartók Béla",
+    "osm_id": "1250055249",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Bartók Béla",
+    "osm_id": "1250055250",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Bartók Béla",
+    "osm_id": "1250055251",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Bartók Béla",
+    "osm_id": "1250055252",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Bartók Béla",
+    "osm_id": "1250055253",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Bartók Béla",
+    "osm_id": "1250055255",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Nicolae Bălcescu",
+    "osm_id": "1287767831",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Nicolae Bălcescu",
+    "osm_id": "1287767832",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Nicolae Bălcescu",
+    "osm_id": "1287767833",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Nicolae Bălcescu",
+    "osm_id": "1287767834",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Strada Dunărea",
+    "osm_id": "1292181013",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2877
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Calea Șagului",
+    "osm_id": "1315502483",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Calea Șagului",
+    "osm_id": "1315502484",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Brândușei",
+    "osm_id": "1317972656",
+    "names": 1,
+    "indexes": 2
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Brândușei",
+    "osm_id": "1317972657",
+    "names": 1,
+    "indexes": 2
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Bulevardul Sudului",
+    "osm_id": "1319724264",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Dacilor",
+    "osm_id": "1333077866",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Gării",
+    "osm_id": "1333077867",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Bulevardul Liviu Rebreanu",
+    "osm_id": "1334338480",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 5214
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Dunărea",
+    "osm_id": "1353923639",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Daliei",
+    "osm_id": "1376141461",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Daliei",
+    "osm_id": "1376717502",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Daliei",
+    "osm_id": "1376717503",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Azuga",
+    "osm_id": "1413421084",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Strada Dunărea",
+    "osm_id": "1416989776",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2715
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Bulevardul Liviu Rebreanu",
+    "osm_id": "1418746711",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2244
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Platanilor",
+    "osm_id": "1421324356",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Azuga",
+    "osm_id": "1425021163",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Calea Șagului",
+    "osm_id": "1446318206",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2490
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Romulus",
+    "osm_id": "1449305162",
+    "names": 1,
+    "indexes": 2
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Strada Dunărea",
+    "osm_id": "1449407968",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2862
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Strada Dunărea",
+    "osm_id": "1449409906",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2326
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada București",
+    "osm_id": "1452734031",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Ulmului",
+    "osm_id": "1458262501",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Lacului",
+    "osm_id": "1459864638",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Lacului",
+    "osm_id": "1459864639",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Lacului",
+    "osm_id": "1459865234",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Lacului",
+    "osm_id": "1459865235",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada George Enescu",
+    "osm_id": "1468732182",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Daliei",
+    "osm_id": "1488376709",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Strada Daliei",
+    "osm_id": "1488376710",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Bulevardul Liviu Rebreanu",
+    "osm_id": "1488763632",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 2393
+  },
+  {
+    "reason": "outside-official-zone",
+    "osm_name": "Bulevardul Liviu Rebreanu",
+    "osm_id": "1490285873",
+    "names": 1,
+    "indexes": 1,
+    "zone_distance_m": 1837
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Bulevardul Liviu Rebreanu",
+    "osm_id": "1518480131",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Bulevardul Liviu Rebreanu",
+    "osm_id": "1518480133",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Bulevardul Liviu Rebreanu",
+    "osm_id": "1518480134",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Bulevardul Liviu Rebreanu",
+    "osm_id": "1518480135",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Bulevardul Liviu Rebreanu",
+    "osm_id": "1518480140",
+    "names": 1,
+    "indexes": 1
+  },
+  {
+    "reason": "outside-timisoara",
+    "osm_name": "Bulevardul Liviu Rebreanu",
+    "osm_id": "1518480147",
+    "names": 1,
+    "indexes": 1
+  }
+]

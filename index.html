@@ -2,165 +2,96 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Timpark Closest Parking</title>
-  <!-- Tailwind CSS via Play CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    // Basic Tailwind initialization for CDN (no custom theme overrides yet)
-    // All styling uses standard Tailwind utility classes for the skeleton.
-  </script>
-  <!-- Custom styles (Tailwind overrides + zone badges, cards, responsive map) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title>Timpark Street Zone Finder</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-slate-50 text-slate-800">
-  <div class="max-w-3xl mx-auto px-4 py-6">
-    <!-- Header -->
-    <header class="mb-6">
-      <h1 class="text-3xl font-bold tracking-tight">Timpark Closest Parking</h1>
-      <p class="mt-1 text-sm text-slate-600">
-        Find the top 5 closest on-street parking segments from the official Timpark tariff layer (Anexa 3).
-      </p>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <p class="eyebrow">Offline Timpark street data</p>
+      <h1>Tap the map to check a parking zone</h1>
+      <p class="intro">Choose a point in Timișoara. The app measures it against bundled OpenStreetMap road geometry and explains every plausible Timpark street match.</p>
     </header>
 
-    <!-- Address input row -->
-    <div class="mb-5">
-      <label for="address-input" class="block text-sm font-medium text-slate-700 mb-1.5">
-        Address in Timișoara
-      </label>
-      <div class="flex flex-col sm:flex-row gap-2">
-        <input
-          type="text"
-          id="address-input"
-          class="flex-1 px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-base"
-          placeholder="e.g. Piata Victoriei, Timisoara"
-        >
-        <button
-          id="find-btn"
-          type="button"
-          class="px-5 py-2 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-medium rounded-lg transition-colors text-sm sm:text-base whitespace-nowrap"
-        >
-          Find top 5
-        </button>
-        <button
-          id="location-btn"
-          type="button"
-          class="px-4 py-2 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-700 font-medium border border-slate-300 rounded-lg transition-colors text-sm sm:text-base whitespace-nowrap"
-        >
-          Use my location
-        </button>
-      </div>
-    </div>
-
-    <!-- Zone exclusion filters -->
-    <div class="mb-5">
-      <label class="block text-sm font-medium text-slate-700 mb-2">
-        Include zones (uncheck to exclude from results):
-      </label>
-      <div class="flex flex-wrap gap-2">
-        <!-- Verde (0) - Green -->
-        <label
-          class="flex items-center gap-2 px-3 py-1.5 bg-green-50 border border-green-200 rounded-full cursor-pointer select-none hover:bg-green-100 transition-colors"
-        >
-          <input
-            type="checkbox"
-            id="zone-0"
-            value="0"
-            checked
-            class="accent-green-600 w-4 h-4"
-          >
-          <span class="text-green-700 font-medium text-sm">Verde (0)</span>
-        </label>
-
-        <!-- Roșie (I) - Red -->
-        <label
-          class="flex items-center gap-2 px-3 py-1.5 bg-red-50 border border-red-200 rounded-full cursor-pointer select-none hover:bg-red-100 transition-colors"
-        >
-          <input
-            type="checkbox"
-            id="zone-I"
-            value="I"
-            checked
-            class="accent-red-600 w-4 h-4"
-          >
-          <span class="text-red-700 font-medium text-sm">Roșie (I)</span>
-        </label>
-
-        <!-- Galbenă (II) - Yellow/Amber -->
-        <label
-          class="flex items-center gap-2 px-3 py-1.5 bg-amber-50 border border-amber-200 rounded-full cursor-pointer select-none hover:bg-amber-100 transition-colors"
-        >
-          <input
-            type="checkbox"
-            id="zone-II"
-            value="II"
-            checked
-            class="accent-amber-600 w-4 h-4"
-          >
-          <span class="text-amber-700 font-medium text-sm">Galbenă (II)</span>
-        </label>
-
-        <!-- Albastră (III) - Blue -->
-        <label
-          class="flex items-center gap-2 px-3 py-1.5 bg-blue-50 border border-blue-200 rounded-full cursor-pointer select-none hover:bg-blue-100 transition-colors"
-        >
-          <input
-            type="checkbox"
-            id="zone-III"
-            value="III"
-            checked
-            class="accent-blue-600 w-4 h-4"
-          >
-          <span class="text-blue-700 font-medium text-sm">Albastră (III)</span>
-        </label>
-      </div>
-    </div>
-
-    <!-- Results area -->
-    <div class="mb-6">
-      <div class="flex items-baseline justify-between mb-3">
-        <h2 class="text-lg font-semibold text-slate-800">
-          Top 5 closest among selected zones
-          <span class="font-normal text-slate-500">(X of 312 segments)</span>
-        </h2>
-      </div>
-      <!-- Empty results container (populated by future JS in Task 3) -->
-      <div id="results" class="min-h-[120px] rounded-lg border border-dashed border-slate-200 bg-white p-4 text-sm text-slate-500">
-        <!-- Results list will be rendered here. Currently empty skeleton. -->
-      </div>
-    </div>
-
-    <!-- Map section (toggle placeholder - Leaflet added in Task 4) -->
-    <div class="mb-8">
-      <button
-        id="toggle-map"
-        type="button"
-        class="px-4 py-2 bg-white hover:bg-slate-50 active:bg-slate-100 text-slate-700 font-medium border border-slate-300 rounded-lg transition-colors text-sm inline-flex items-center gap-1.5"
-      >
-        Show map
-      </button>
-      <div
-        id="map"
-        class="hidden mt-3 border border-slate-200 rounded-lg bg-white overflow-hidden"
-        style="display:none; min-height: 260px;"
-      >
-        <!-- Map placeholder content -->
-        <div class="h-full flex items-center justify-center p-6 text-center">
-          <div>
-            <div class="text-slate-400 text-sm">Map placeholder</div>
-            <div class="text-xs text-slate-400 mt-1">(Leaflet will load here when toggled — implemented in later step)</div>
-          </div>
+    <section class="map-card" aria-labelledby="map-title">
+      <div class="map-toolbar">
+        <div>
+          <h2 id="map-title">Timpark street map</h2>
+          <p id="map-status">Loading the offline map…</p>
+        </div>
+        <div class="map-actions" aria-label="Map controls">
+          <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+          <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+          <button id="reset-map" type="button">Reset</button>
         </div>
       </div>
-    </div>
 
-    <!-- Footer -->
-    <footer class="text-xs text-slate-500 border-t border-slate-200 pt-4">
-      Data from official Timpark Anexa 3 layer. 
-      Open <code class="font-mono">index.html</code> directly in any modern browser. No build or server required.
+      <div id="map-wrap" class="map-wrap is-loading">
+        <svg id="street-map" role="img" aria-label="Interactive map of Timpark streets in Timișoara" viewBox="0 0 1000 720" preserveAspectRatio="xMidYMid meet">
+          <rect class="map-background" width="1000" height="720"></rect>
+          <g id="reference-road-layer"></g>
+          <g id="road-layer"></g>
+          <g id="candidate-label-layer"></g>
+          <g id="selection-layer"></g>
+        </svg>
+        <div class="map-hint">Tap a street area to place the location</div>
+      </div>
+
+      <div class="legend" aria-label="Timpark colors">
+        <span><i class="swatch green"></i>Verde (V)</span>
+        <span><i class="swatch red"></i>Roșie (R)</span>
+        <span><i class="swatch yellow"></i>Galbenă (G)</span>
+        <span><i class="swatch blue"></i>Albastră (A)</span>
+      </div>
+
+      <label class="reference-toggle">
+        <input id="reference-layer-toggle" type="checkbox" checked>
+        <span>Show muted OSM reference streets</span>
+      </label>
+
+      <div class="location-row">
+        <button id="location-btn" class="primary-button" type="button">Use my GPS location</button>
+        <label>
+          GPS accuracy
+          <select id="accuracy-select">
+            <option value="5">5 m</option>
+            <option value="10" selected>10 m</option>
+            <option value="20">20 m</option>
+            <option value="35">35 m</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="result-section" aria-labelledby="result-title">
+      <div class="result-heading">
+        <div>
+          <p class="eyebrow">Data-grounded decision</p>
+          <h2 id="result-title">Nearest Timpark streets</h2>
+        </div>
+        <span id="coordinate-label" class="coordinate-label">No point selected</span>
+      </div>
+      <div id="decision-summary" class="decision-summary">Tap the map or use GPS to begin.</div>
+      <div id="results" class="results" aria-live="polite"></div>
+    </section>
+
+    <details class="method-card">
+      <summary>How the app decides</summary>
+      <ol>
+        <li>It computes the shortest distance from the selected coordinate to each bundled OSM street line.</li>
+        <li>It ranks roads using geometry, the audited Timpark-to-OSM name score, and OSM road class.</li>
+        <li>It reports multiple options when roads are within GPS accuracy or their confidence scores are close.</li>
+      </ol>
+      <p>“Near a street” is not proof that a point is inside a legally defined curb or parking polygon. Always confirm physical signage.</p>
+    </details>
+
+    <footer>
+      Works as a static mobile web app after its files are loaded. Map geometry and Timpark street mappings are bundled locally; no Python or backend is used at runtime. © OpenStreetMap contributors, ODbL.
     </footer>
-  </div>
-  <!-- app.js loaded here for bootstrap + all Task 4 map wiring (lazy Leaflet on toggle) -->
+  </main>
+  <script src="data/timpark_data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -1,85 +1,62 @@
-# Timpark Data Layer — DATA.md
+# Runtime Data Contract
 
-This document explains the origin of `data/zones.json` (the 312-entry full-fidelity layer), the meaning of the tariff zones/colors, and the exact process to update the data when Timpark publishes a new Anexa PDF.
+## Street catalog
 
-## Data Source
-- Official: Timpark S.A. "Anexa 3 - Definire zone tarifare" (part of the public documentation accompanying the interactive map at https://www.timpark.ro/harta/).
-- The JSON contains one object per street/segment entry extracted from the PDF table:
-  - `street`: exact name as published (some boulevards/places have multiple rows for different zones).
-  - `zone`: "0" | "I" | "II" | "III"
-  - `spots`: number of parking spots declared for that segment.
-  - `lat` / `lng`: approximate decimal degrees (WGS84) of the street/segment center in Timișoara.
-- Total: 312 entries (no pruning; full layer fidelity).
-- Coordinates were obtained via batch public geocoding ("<street>, Timișoara, Romania") using a Nominatim-compatible service at data creation time. Street-level accuracy is by design sufficient for "closest 5" ranking and distance ordering within the city. Individual parking bay precision is neither claimed nor required.
+`data/timpark_zone_streets.csv` contains:
 
-The raw layer was reverse-engineered from the timpark.ro/harta/ public map + the authoritative PDF table (no scraping of private data).
+- `index`: Timpark group index (`G1`–`G12`, `R1`–`R6`, `V1`–`V6`, `A1`–`A12`).
+- `street`: street text collected from the public Timpark map sidebar.
 
-## Zone / Color / Tariff Meanings (Official)
-These match the physical street signs and the colors used on the official Timpark map:
+The index prefix determines the color: `G` yellow, `R` red, `V` green, and `A` blue.
 
-- **0 — Verde (green)**: Progressive tariff zone (highest rate band; often central/high-demand). Color `#27ae60`.
-- **I — Roșie (red)**: Standard red zone. Color `#c0392b`.
-- **II — Galbenă (yellow/amber)**: Standard yellow zone. Color `#f39c12`.
-- **III — Albastră (blue)**: Standard blue zone (lowest of the four). Color `#2980b9`.
+## Offline map
 
-In the UI:
-- Zone pills and badges use the exact hex values above (with dark text on yellow for contrast).
-- Tariff hints shown per result are static approximations drawn from public rate tables at the time of implementation (values stored in `app.js` TARIFFS). All hints include the explicit reminder "— confirm on timpark.ro" because rates are subject to change by the operator.
+`data/timpark_osm_roads.raw.geojson` is the immutable matched extraction. `data/timpark_osm_roads.geojson` is the cleaned runtime geometry source. Every retained feature is an OSM `LineString` with:
 
-Zone exclusion in the app filters the full 312 before haversine ranking, exactly as described in the design.
+- `osm_id`, `osm_name`, and `highway`
+- `timpark_names`
+- `indexes` and `color_labels`
+- `name_score`, retained as audit evidence
 
-## How the Initial zones.json Was Produced
-1. Extracted the complete street/zone/spots table from the published Anexa 3 PDF (text or tabular copy).
-2. For each unique row, performed forward geocoding of the street name + ", Timișoara, Romania" (public Nominatim/OpenStreetMap endpoint, polite headers, one request per entry or small batches).
-3. Stored the returned lat/lng (rounded to 3 decimals in the committed file) alongside the original fields.
-4. Validated row count == 312 and that all four zones are represented.
-5. Committed `data/zones.json` verbatim (no post-processing, no deduping of streets that legitimately appear in >1 zone).
+The GeoJSON metadata records the OpenStreetMap/Overpass source, extraction bounds, generation time, license, and matching threshold.
 
-See git history for the initial addition commit and any later data refreshes.
+`data/timisoara_boundary.geojson` contains OSM administrative relation `6927733`. `clean-map-data.mjs` uses it to remove matched road copies in surrounding settlements. It also rejects implausible many-to-one mappings, such as a generic `Strada V` feature carrying hundreds of unrelated Timpark names. Rejected records are retained in `data/rejected_map_features.json` for audit.
 
-## How to Update When a New Anexa Is Released
-Timpark periodically updates the tariff layer (new streets, changed spot counts, re-zonings, or rate bands). To keep the tool accurate:
+`data/timisoara_reference_roads.geojson` is built from `data/timisoara_named_roads.osm`. It contains all named OSM highway ways touching the municipal boundary and is rendered below Timpark roads at low opacity. `build-reference-map.mjs` regenerates this layer.
 
-1. **Obtain the new PDF**: Download the latest "Anexa 3 - Definire zone tarifare" (or equivalent) from timpark.ro (usually linked from the harta page or legal/transparent documents section). The PDF contains the authoritative table.
+For colored Timpark candidates, `clean-map-data.mjs` also requires each feature to be within 1,800 metres of the official Timpark polygon/marker for one of its indexes, stored in `data/timpark_zone_anchors.json`. This removes same-name roads in adjacent neighborhoods or settlements, including the incorrect southern `Strada Daliei` copy.
 
-2. **Extract the table**:
-   - Copy the rows into a structured format (CSV, spreadsheet, or direct text).
-   - Columns needed: street/segment name, zone (0/I/II/III), number of spots.
-   - Preserve exact street wording (including "Blvd.", "Piata", "Aleea", "- tarif progresiv" suffixes, etc.).
-   - Note any new entries or removals. Aim for exact parity with the published count.
+## Browser bundle
 
-3. **Re-geocode**:
-   - For every row, geocode `street + ", Timișoara, Romania"` using the same public service (Nominatim or equivalent).
-   - Use the same polite User-Agent and rate limiting (≤1 req/sec).
-   - Record lat/lng to ~3-6 decimal places. If a geocode fails or returns a poor result, fall back to a nearby known point or manual map inspection (e.g. from the official harta) and document the choice.
-   - Keep the same output schema as the existing zones.json.
+`data/timpark_data.js` is a generated classic JavaScript bundle that assigns the CSV rows and GeoJSON object to `window.TIMParkData`. `index.html` loads it before `app.js`, allowing the complete app to run when opened directly through `file://` without using `fetch()`.
 
-4. **Replace the data file**:
-   - Overwrite `data/zones.json` with the new array (valid JSON, UTF-8).
-   - Verify length and that `zone` values are only the four allowed strings.
-   - Optionally run a quick local test: open index.html, search a known central point (Piata Victoriei), confirm expected zones appear/excluded correctly.
+The CSV, raw GeoJSON, boundary, cleaned GeoJSON, and rejection report form the auditable data chain. Regenerate the JavaScript bundle whenever the cleaned source changes; do not edit generated files by hand.
 
-5. **Update metadata**:
-   - Bump any "data as of" date references in `index.html` footer, README, and this file.
-   - Update this DATA.md with the new Anexa date/version and extraction notes.
-   - Commit with a message like: `data: refresh zones.json from <new Anexa date> (312 entries, re-geocoded)`.
+Run `node build-reference-map.mjs`, `node clean-map-data.mjs`, and then `node build-data-bundle.mjs` from the repository root after regenerating source OSM or Timpark data.
 
-6. **Test matrix** (minimum):
-   - Central address with all zones → top 5 sensible order + correct badges.
-   - Exclude one zone (e.g. uncheck II) → no yellow results in list or map.
-   - All zones off → polite message, no crash.
-   - Distant address (>25 km) → still works, may show warning context in future.
-   - Map toggle + marker sync + filter live update while map open.
-   - Mobile viewport + keyboard tab through filters and results.
+## Browser decision logic
 
-## Coordinate Accuracy & Caveats
-- Street-center approximation is intentional and matches the granularity of the source PDF (which describes segments, not bays).
-- For production routing apps a more precise layer (with per-bay or kerb-line geometry) would be needed; this tool is deliberately a lightweight closest-segment finder.
-- Geocoding quality can vary slightly by service and over time (street renames, construction). Always validate a few central and peripheral results manually against the official harta after a refresh.
+1. Convert the selected SVG point back to WGS84 longitude/latitude.
+2. Calculate the shortest local-metre distance to each line segment.
+3. Keep roads within the configured search radius.
+4. Deduplicate OSM road/index combinations.
+5. Rank with 60% geometric proximity, 30% Timpark-to-OSM name evidence, and 10% OSM road class.
+6. Mark multiple candidates as ambiguous when the runner-up is within GPS accuracy or within 0.12 confidence of the best result.
 
-## Versioning
-The `zones.json` file is the single source of truth. The app (app.js) has no hardcoded list — it fetches the JSON at runtime. Therefore updating data requires only replacing the file (plus docs).
+The SVG projection converts longitude and latitude differences to local metres at Timișoara’s midpoint latitude before fitting them into the viewport. This prevents geographic geometry from being stretched to the SVG’s rectangular dimensions.
 
-Contact / maintenance note: This is a static educational utility. For official real-time data and current tariffs always refer directly to https://www.timpark.ro/ and the physical signage.
+The implementation is in `app.js`; no preprocessing occurs on the user’s device.
 
-Last data refresh notes will be recorded in git commits and updates to this file.
+## Refresh workflow
+
+When Timpark or OSM data changes, regenerate the source files and browser bundle together, then verify:
+
+- every CSV index uses an allowed prefix;
+- every GeoJSON feature is a `LineString` with at least two coordinates;
+- every feature has one or more Timpark indexes;
+- no retained feature has more than 12 Timpark names or indexes;
+- every retained feature touches the OSM Timișoara administrative boundary;
+- known single-road and intersection coordinates return expected ranked choices;
+- the phone viewport has no horizontal overflow.
+
+Do not manually edit GeoJSON coordinates without recording the source and reason.

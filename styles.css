@@ -1,276 +1,148 @@
-/* styles.css
- * Timpark Closest Parking - Tailwind overrides + custom styles (lightweight)
- * Provides: .zone-badge (4 official colors with good contrast), .result-card,
- * #map container, responsive tweaks for list/filters, light polish on skeleton UI.
- * Intended to be linked after Tailwind CDN. No heavy components (JS rendering in later tasks).
- * Colors per approved design: #27ae60 (0/Verde), #c0392b (I/Roșie), #f39c12 (II/Galbenă), #2980b9 (III/Albastră)
- */
-
 :root {
-  --zone-green: #27ae60;
-  --zone-red: #c0392b;
-  --zone-yellow: #f39c12;
-  --zone-blue: #2980b9;
+  color-scheme: light;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --panel: #ffffff;
+  --line: #dbe4ee;
+  --green: #27ae60;
+  --red: #c0392b;
+  --yellow: #f39c12;
+  --blue: #2980b9;
+  --selected: #111827;
 }
 
-/* ---- Light Tailwind / skeleton overrides for better appearance + responsiveness ---- */
+* { box-sizing: border-box; }
 
-/* Improve address input + buttons on focus/hover for polish (works with existing utilities) */
-#address-input {
-  transition: box-shadow 0.1s ease, border-color 0.1s ease;
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f1f5f9;
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-#address-input:focus {
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+button, select { font: inherit; }
+button { touch-action: manipulation; }
+
+.app-shell {
+  width: min(100%, 860px);
+  margin: 0 auto;
+  padding: max(20px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
 }
 
-#find-btn,
-#location-btn,
-#toggle-map {
-  transition: transform 0.05s ease, box-shadow 0.1s ease;
+.hero { margin-bottom: 18px; }
+.eyebrow { margin: 0 0 5px; color: #0369a1; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+h1, h2, p { overflow-wrap: anywhere; }
+h1 { margin: 0; max-width: 680px; font-size: clamp(1.8rem, 6vw, 3.2rem); line-height: 1.03; letter-spacing: -0.04em; }
+h2 { margin: 0; font-size: 1.08rem; }
+.intro { max-width: 700px; margin: 10px 0 0; color: #475569; line-height: 1.55; }
+
+.map-card, .result-section, .method-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 16px 35px rgba(15, 23, 42, 0.07);
 }
 
-#find-btn:active,
-#location-btn:active,
-#toggle-map:active {
-  transform: translateY(1px);
-}
-
-/* Zone filter row: ensure nice wrapping + spacing, enhance pill look on mobile/desktop */
-.mb-5 > div.flex.flex-wrap.gap-2 {
-  gap: 0.375rem;
-}
-
-@media (min-width: 640px) {
-  .mb-5 > div.flex.flex-wrap.gap-2 {
-    gap: 0.5rem;
-  }
-}
-
-/* Enhance existing zone filter pills with stronger official color identity + better contrast/feel */
-.mb-5 > div.flex.flex-wrap.gap-2 > label {
-  border-width: 1.5px;
-  padding-top: 0.3rem;
-  padding-bottom: 0.3rem;
-  padding-left: 0.6rem;
-  padding-right: 0.6rem;
-  font-size: 0.8125rem;
-  box-shadow: 0 1px 1px rgba(15, 23, 42, 0.03);
-}
-
-.mb-5 > div.flex.flex-wrap.gap-2 > label:has(input#zone-0) {
-  background-color: #d1fae5;
-  border-color: #4ade80;
-}
-
-.mb-5 > div.flex.flex-wrap.gap-2 > label:has(input#zone-0) span {
-  color: #166534;
-  font-weight: 600;
-}
-
-.mb-5 > div.flex.flex-wrap.gap-2 > label:has(input#zone-I) {
-  background-color: #fee2e2;
-  border-color: #f87171;
-}
-
-.mb-5 > div.flex.flex-wrap.gap-2 > label:has(input#zone-I) span {
-  color: #991b1b;
-  font-weight: 600;
-}
-
-.mb-5 > div.flex.flex-wrap.gap-2 > label:has(input#zone-II) {
-  background-color: #fef3c7;
-  border-color: #fbbf24;
-}
-
-.mb-5 > div.flex.flex-wrap.gap-2 > label:has(input#zone-II) span {
-  color: #92400e;
-  font-weight: 600;
-}
-
-.mb-5 > div.flex.flex-wrap.gap-2 > label:has(input#zone-III) {
-  background-color: #dbeafe;
-  border-color: #60a5fa;
-}
-
-.mb-5 > div.flex.flex-wrap.gap-2 > label:has(input#zone-III) span {
-  color: #1e40af;
-  font-weight: 600;
-}
-
-/* Results header polish */
-#results + * h2, /* not needed; target via context */
-.mb-6 h2 {
-  font-size: 1.05rem;
-}
-
-/* ---- Custom components for future results rendering ---- */
-
-/* Zone color badges (pills) - use on result cards and anywhere needed.
-   Usage example in future: <span class="zone-badge zone-badge-0">Verde (0)</span>
-   or <span class="zone-badge zone-badge-I">Roșie (I)</span> */
-.zone-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.125rem 0.5rem;
-  border-radius: 9999px;
-  font-size: 0.6875rem;
+.map-card { padding: 12px; }
+.map-toolbar, .result-heading, .location-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.map-toolbar { padding: 2px 2px 11px; }
+#map-status { margin: 4px 0 0; color: var(--muted); font-size: 0.78rem; }
+.map-actions { display: flex; gap: 5px; }
+.map-actions button, .primary-button, select {
+  min-height: 42px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
   font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.015em;
-  white-space: nowrap;
-  border: 1px solid transparent;
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06);
 }
+.map-actions button { min-width: 42px; padding: 0 10px; }
+.map-actions button:active, .primary-button:active { transform: translateY(1px); }
+button:focus-visible, select:focus-visible, #street-map:focus-visible { outline: 3px solid rgba(14, 165, 233, 0.4); outline-offset: 2px; }
 
-/* Official zone colors with high contrast text */
-.zone-badge-0,
-.zone-badge-green {
-  background-color: var(--zone-green);
-  color: #ffffff;
-  border-color: #219653;
-}
-
-.zone-badge-I,
-.zone-badge-red {
-  background-color: var(--zone-red);
-  color: #ffffff;
-  border-color: #a52a22;
-}
-
-.zone-badge-II,
-.zone-badge-yellow {
-  background-color: var(--zone-yellow);
-  color: #1f2937; /* dark text for yellow/amber contrast */
-  border-color: #d97706;
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
-}
-
-.zone-badge-III,
-.zone-badge-blue {
-  background-color: var(--zone-blue);
-  color: #ffffff;
-  border-color: #1d6aa3;
-}
-
-/* Result card: clean card for list items (badge + street + info + actions) */
-.result-card {
-  display: block;
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.5rem;
-  padding: 0.625rem 0.75rem;
-  margin-bottom: 0.5rem;
-  transition: border-color 0.1s ease, box-shadow 0.1s ease;
-  font-size: 0.875rem;
-  line-height: 1.35;
-}
-
-.result-card:hover,
-.result-card:focus-within {
-  border-color: #cbd5e1;
-  box-shadow: 0 2px 6px -1px rgb(15 23 42 / 0.07), 0 1px 2px -1px rgb(15 23 42 / 0.06);
-}
-
-/* Inner layout helpers for badge + text + actions (used by future renderResults) */
-.result-card .zone-badge {
-  margin-right: 0.375rem;
-  margin-bottom: 0.125rem;
-  vertical-align: middle;
-}
-
-.result-card .street {
-  font-weight: 600;
-  color: #1e293b;
-  display: block;
-  margin-bottom: 0.125rem;
-}
-
-.result-card .meta {
-  font-size: 0.75rem;
-  color: #64748b;
-  margin-bottom: 0.25rem;
-}
-
-.result-card .actions {
-  margin-top: 0.25rem;
-}
-
-.result-card .actions a {
-  font-size: 0.75rem;
-  color: #2563eb;
-  text-decoration: none;
-}
-
-.result-card .actions a:hover {
-  text-decoration: underline;
-}
-
-/* ---- Map container ---- */
-#map {
-  height: 300px;
+.map-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
   min-height: 300px;
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.5rem;
+  max-height: 70vh;
   overflow: hidden;
+  border: 1px solid #cbd5e1;
+  border-radius: 13px;
+  background: #e8eef3;
+}
+.map-wrap.is-loading::after { content: "Loading streets…"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); background: rgba(248,250,252,.88); font-weight: 700; }
+#street-map { display: block; width: 100%; height: 100%; cursor: crosshair; user-select: none; touch-action: none; }
+.map-background { fill: #edf2f4; }
+.road { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; opacity: .68; }
+.reference-road { fill: none; stroke: #334155; stroke-width: .75; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; opacity: .17; }
+#reference-road-layer.is-hidden { display: none; }
+.road.zone-V { stroke: var(--green); }
+.road.zone-R { stroke: var(--red); }
+.road.zone-G { stroke: var(--yellow); }
+.road.zone-A { stroke: var(--blue); }
+.road.multi-zone { stroke: #7c3aed; }
+.road.nearby { opacity: 1; filter: drop-shadow(0 0 2px rgba(255,255,255,.9)); }
+.candidate-label-path { fill: none; stroke: none; }
+.candidate-label {
+  fill: #0f172a;
+  stroke: rgba(255, 255, 255, .96);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 750;
+  letter-spacing: .01em;
+  pointer-events: none;
+}
+.selection-ring { fill: rgba(255,255,255,.9); stroke: var(--selected); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.selection-dot { fill: var(--selected); }
+.map-hint { position: absolute; left: 10px; bottom: 10px; padding: 6px 9px; border-radius: 999px; color: #334155; background: rgba(255,255,255,.9); box-shadow: 0 2px 8px rgba(15,23,42,.12); font-size: .72rem; pointer-events: none; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 11px 2px 3px; color: #475569; font-size: .76rem; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.swatch { width: 11px; height: 11px; border-radius: 50%; }
+.swatch.green { background: var(--green); } .swatch.red { background: var(--red); }
+.swatch.yellow { background: var(--yellow); } .swatch.blue { background: var(--blue); }
+.reference-toggle { display: flex; width: fit-content; align-items: center; gap: 8px; margin: 9px 2px 2px; color: #475569; font-size: .78rem; font-weight: 700; cursor: pointer; }
+.reference-toggle input { width: 17px; height: 17px; accent-color: #334155; }
+
+.location-row { margin-top: 10px; padding-top: 11px; border-top: 1px solid #e2e8f0; }
+.primary-button { padding: 10px 15px; background: #0f172a; color: #fff; border-color: #0f172a; }
+.location-row label { display: flex; align-items: center; gap: 8px; color: #475569; font-size: .78rem; font-weight: 700; }
+select { padding: 8px; }
+
+.result-section { margin-top: 16px; padding: 16px; }
+.coordinate-label { color: var(--muted); font-size: .72rem; text-align: right; }
+.decision-summary { margin: 13px 0; padding: 11px 12px; border-radius: 10px; background: #f1f5f9; color: #334155; font-size: .86rem; line-height: 1.45; }
+.results { display: grid; gap: 9px; }
+.result-card { border: 1px solid #dbe4ee; border-left: 5px solid var(--zone-color, #64748b); border-radius: 12px; padding: 12px; background: #fff; }
+.result-top { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+.result-card h3 { margin: 0; font-size: 1rem; }
+.result-card p { margin: 5px 0 0; color: #526071; font-size: .78rem; line-height: 1.4; }
+.distance { flex: 0 0 auto; font-weight: 800; font-size: .9rem; }
+.badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.badge { padding: 3px 7px; border-radius: 999px; background: #eef2f7; font-size: .68rem; font-weight: 800; }
+.evidence { margin-top: 9px; padding-top: 8px; border-top: 1px solid #edf2f7; font-size: .72rem; color: var(--muted); }
+.empty-state { color: var(--muted); font-size: .88rem; }
+
+.method-card { margin-top: 16px; padding: 14px 16px; color: #475569; font-size: .82rem; line-height: 1.5; }
+.method-card summary { cursor: pointer; color: var(--ink); font-weight: 800; }
+.method-card ol { padding-left: 20px; }
+footer { padding: 18px 4px 0; color: var(--muted); font-size: .7rem; line-height: 1.5; }
+
+@media (max-width: 600px) {
+  .app-shell { padding-left: 10px; padding-right: 10px; }
+  .map-card, .result-section, .method-card { border-radius: 14px; }
+  .map-toolbar { align-items: flex-start; }
+  .map-actions button { min-height: 40px; min-width: 40px; }
+  .map-wrap { aspect-ratio: 1 / 1; min-height: 290px; }
+  .location-row { align-items: stretch; flex-direction: column; }
+  .primary-button { width: 100%; min-height: 48px; }
+  .location-row label { justify-content: space-between; }
+  .result-heading { align-items: flex-start; }
+  .coordinate-label { max-width: 45%; }
 }
 
-/* When map is visible (JS will toggle .hidden), ensure inner placeholder or leaflet container fills */
-#map:not(.hidden) {
-  display: block; /* ensure when not hidden */
-}
-
-#map .leaflet-container {
-  height: 100% !important;
-  width: 100% !important;
-}
-
-/* ---- Responsive list & mobile tweaks ---- */
-@media (max-width: 480px) {
-  .result-card {
-    padding: 0.5rem 0.625rem;
-    font-size: 0.8125rem;
-    margin-bottom: 0.375rem;
-  }
-
-  .zone-badge {
-    font-size: 0.625rem;
-    padding: 0.0625rem 0.375rem;
-  }
-
-  #map {
-    height: 240px;
-    min-height: 240px;
-  }
-
-  .mb-6 h2 {
-    font-size: 0.95rem;
-  }
-}
-
-@media (max-width: 360px) {
-  /* Extra tight mobile */
-  .result-card {
-    border-radius: 0.375rem;
-  }
-}
-
-/* Subtle polish for the empty results placeholder */
-#results {
-  transition: border-color 0.2s ease;
-}
-
-#results:empty,
-#results:not(:has(*)) {
-  /* already styled via Tailwind; this ensures consistent when JS clears */
-  border-style: dashed;
-}
-
-/* Footer minor */
-footer code {
-  background-color: #f1f5f9;
-  padding: 1px 4px;
-  border-radius: 3px;
-}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }

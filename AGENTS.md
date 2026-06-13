@@ -78,40 +78,57 @@ Default section order:
 
 When the user requests a durable behavior change, record it here or in the relevant child AGENTS.md
 
+**Process note (user directive, 2026-06-13):** The implementation plan at `docs/superpowers/plans/2026-06-13-timpark-closest-parking-plan.md` (and matching design spec) described a zones.json + Leaflet "closest parking" variant. The user stopped that Grok session before completion. The current project state (SVG-based tappable map, point-to-line candidate ranking, fully offline bundle via timpark_data.js, no external CDNs or zones.json at runtime) is due to Codex and is 90% functional. Small known rendering issue with the labels of the candidate streets: each char has a white outline (stroke + paint-order), and labels are rendered overlapping (textPath placement on close/short road segments causes glyphs to pile up), so the actual text of the name of the street ends up not legible. Relevant code and all documentation (including the stopped plan/spec) must remain in the git repo; do not delete or untrack them.
+
 ## Child DOX Index
 
-Scanned 2026-06-13 (post Task 5 Step 2 polish + combined Step 3 docs). Root AGENTS.md owns project-wide contracts + DOX process. No child AGENTS.md files present along paths (confirmed via recursive dir + grep for "AGENTS.md").
+Scanned 2026-06-13 (DOX closeout after user-halted prior Grok plan session; current SVG implementation state by Codex). Root AGENTS.md owns project-wide contracts + DOX process. No child AGENTS.md files are present.
 
 ### Ownership & Structure
-- `/` (root): Overall project (lightweight static Timpark closest parking finder). Owned by this AGENTS.md.
-  - `index.html`: UI skeleton (header, address form, zone pills, #results, map toggle, footer). Tailwind CDN + styles.css link + app.js script.
-  - `styles.css`: Custom styles (zone badges, .result-card, responsive map/list, focus/hover polish). No logic.
-  - `app.js`: All runtime logic (ZONE_COLORS, TARIFFS, haversine, geocode, loadZones, filterAndRank, renderResults + wrapper, edge messages, lazy Leaflet, accessibility polish, event wiring). Single source for behavior.
-  - `data/zones.json`: Authoritative 312-entry layer (street, zone, spots, lat, lng). Immutable except via documented refresh.
+- `/` (root): Dependency-free static Timpark street-zone finder. Owned by this AGENTS.md.
+  - `index.html`: Semantic mobile UI with the tappable SVG map, controls, results, methodology, and attribution.
+  - `styles.css`: Responsive layout, SVG road styling, zone colors, controls, and result cards.
+  - `app.js`: SVG rendering/pan/zoom, WGS84 projection, point-to-line distance, confidence ranking, ambiguity logic, GPS, CSV validation, and results.
+  - `data/timpark_zone_streets.csv`: Bundled Timpark street/index catalog.
+  - `data/timpark_osm_roads.raw.geojson`: Immutable pre-cleanup matched extraction.
+  - `data/timpark_osm_roads.geojson`: Cleaned runtime OSM geometry and audited Timpark mappings.
+  - `data/timisoara_boundary.geojson`: OSM administrative boundary used to exclude surrounding settlements.
+  - `data/timpark_zone_anchors.json`: Official Timpark polygon/marker coordinates used to reject same-name roads far from their index.
+  - `data/timisoara_named_roads.osm`: Source OSM named-road snapshot for the reference layer.
+  - `data/timisoara_reference_roads.geojson`: Muted full-road SVG reference layer.
+  - `data/rejected_map_features.json`: Audit log of outside-boundary and implausible mapping records.
+  - `data/timpark_data.js`: Generated classic-script runtime bundle for direct `file://` operation.
+  - `build-data-bundle.mjs`: Dependency-free maintainer command that regenerates `data/timpark_data.js` from the CSV and GeoJSON sources.
+  - `clean-map-data.mjs`: Applies the municipal boundary and mapping-cardinality rules before bundling.
+  - `build-reference-map.mjs`: Builds the municipal named-road reference layer from the OSM XML snapshot.
   - `README.md`: User-facing usage, features, limitations, a11y notes.
   - `DATA.md`: Maintainer doc (data extraction from Anexa 3 PDF, zone meanings, exact update workflow for future Anexas).
   - `docs/superpowers/`: Plans + specs (implementation plan, design doc). Reference only; not runtime.
   - `.git/`: History (tracked changes only; untracked design/AGENTS items ignored per .gitignore patterns).
 
 ### Local Contracts (relevant to edits)
-- Edits to app.js / index.html / styles.css must preserve: static file nature, reuse of existing constants (ZONE_COLORS/TARIFFS), live filter behavior, render paths, no new external deps.
+- Edits to app.js / index.html / styles.css must preserve the static, dependency-free runtime and the tap/GPS-to-ranked-road workflow.
+- Runtime must not require Python, a backend, CDN libraries, map tiles, or desktop-only behavior.
+- Double-clicking `index.html` under `file://` must load all runtime data without `fetch()` or browser security workarounds.
+- The SVG map and result layout must remain usable at 320–400 px phone widths.
+- SVG projection must preserve real-world local metre proportions; longitude degrees must be corrected by latitude before rendering.
+- Geometry decisions must stay auditable through distance, OSM way ID/class, Timpark indexes, and name score.
+- Runtime GeoJSON must exclude surrounding-settlement copies and mappings with more than 12 Timpark names or indexes.
+- Colored roads must remain spatially close to their official Timpark index anchors; the full OSM road network belongs only in the muted toggleable reference layer.
+- Only current parking candidates receive map labels; labels must follow road geometry (via textPath on the longest matching feature for the name), remain upright, and retain a compact readable screen size while zooming. Labels use white stroke outline (via CSS stroke + paint-order: stroke fill) for contrast over roads.
+- Selecting a map point should focus the SVG view around that point so candidate labels are readable without oversized typography.
+- Known gap at 90% state (Codex delivery): candidate street labels can have overlapping glyphs (textPath on short segments or spatially close candidates causes chars to render on top of each other), making the street name text illegible in some views. This violates the readability contract above until fixed.
 - All meaningful changes require DOX pass (re-scan, update nearest owning AGENTS.md + Child Index) before close.
-- Verification for UI/JS changes: manual browser test (phone portrait ~360-400px via devtools, keyboard Tab nav on filters/results/toggle, aria inspection, tariff visibility, re-test live exclusion after resize).
-- Commit discipline per plan: specific messages and add lists for Task 5 steps.
-- Prefer JS for dynamic a11y/attributes (e.g. applyAccessibilityPolish) over HTML edits.
+- Verification for UI/JS changes: JavaScript syntax check, GeoJSON/CSV contract check, phone viewport browser render, real map tap, no horizontal overflow, and no console errors. Label rendering must be spot-checked for legibility of candidate street names (no overlapping glyphs, white outline present but not obscuring).
 
 ### Work Guidance
-- Follow the approved 2026-06-13 implementation plan task-by-task.
-- Use search_replace for precise edits; read before edit.
-- For polish (Task 5 Step 2): focus on responsive (JS map resize), a11y (aria on filters group/checkboxes/results/map + focus rings + cards), tariff hints in cards. Minimal surface.
-- For docs steps: update README fully + create DATA.md exactly matching plan spec.
-- No new files unless plan explicitly requires (DATA.md is one such case). No YAGNI.
-- Always run plan-specified git commands after step work.
-- Re-read this AGENTS + plan/spec before touching core files.
+- Prefer browser-native APIs and simple JavaScript over adding dependencies.
+- Treat the CSV, GeoJSON, and generated JavaScript runtime bundle as one versioned data release and document refreshes in DATA.md.
+- Re-read this AGENTS.md before touching core files.
 
 ### Verification
-- Existing: manual browser open + console + specific tests in plan (address/Find/Location/zone exclusion/map/edges).
-- For a11y/responsive (this level): phone view layout (no horiz scroll, stacks, readable), Tab order (address row → zone pills in sequence → results → map toggle), focus visible, aria attributes present on #zone filters container, checkboxes, #results (aria-live), map btn, cards; tariff text visible in .meta of every card; re-test filters + Find post-resize/keyboard.
+- Existing: `node --check app.js`, `git diff --check`, data contract inspection, and a headless 390×844 browser interaction test using the direct `file://` URL.
+- Browser verification must render more than 2,000 SVG road paths, tap a known mapped coordinate, produce result cards, report no console errors, and keep document width equal to viewport width.
 - DOX: update index on changes; run existing verification.
 
 No nested child AGENTS.md created (project remains simple flat static files; no sub-boundaries warranting separate contracts yet). Rebuild index on next structural change.
