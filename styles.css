@@ -101,17 +101,24 @@ button:focus-visible, select:focus-visible, #street-map:focus-visible { outline:
 .selection-dot { fill: var(--selected); }
 .map-hint { position: absolute; left: 10px; bottom: 10px; padding: 6px 9px; border-radius: 999px; color: #334155; background: rgba(255,255,255,.9); box-shadow: 0 2px 8px rgba(15,23,42,.12); font-size: .72rem; pointer-events: none; }
 
-.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 11px 2px 3px; color: #475569; font-size: .76rem; }
-.legend span { display: inline-flex; align-items: center; gap: 5px; }
-.swatch { width: 11px; height: 11px; border-radius: 50%; }
-.swatch.green { background: var(--green); } .swatch.red { background: var(--red); }
-.swatch.yellow { background: var(--yellow); } .swatch.blue { background: var(--blue); }
-.reference-toggle { display: flex; width: fit-content; align-items: center; gap: 8px; margin: 9px 2px 2px; color: #475569; font-size: .78rem; font-weight: 700; cursor: pointer; }
-.reference-toggle input { width: 17px; height: 17px; accent-color: #334155; }
+.map-locate {
+  position: absolute; right: 10px; bottom: 10px;
+  width: 48px; height: 48px; padding: 0;
+  border: none; border-radius: 50%; overflow: hidden;
+  background: #0f172a; box-shadow: 0 3px 12px rgba(15, 23, 42, .4); cursor: pointer;
+}
+.map-locate img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.map-locate:active { transform: translateY(1px); }
+.map-locate.is-busy { opacity: .6; }
 
-.location-row { margin-top: 10px; padding-top: 11px; border-top: 1px solid #e2e8f0; }
-.primary-button { padding: 10px 15px; background: #0f172a; color: #fff; border-color: #0f172a; }
-.location-row label { display: flex; align-items: center; gap: 8px; color: #475569; font-size: .78rem; font-weight: 700; }
+.map-options {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 14px; margin-top: 11px; padding-top: 11px; border-top: 1px solid #e2e8f0;
+  color: #475569; font-size: .78rem;
+}
+.reference-toggle { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 700; cursor: pointer; }
+.reference-toggle input { width: 17px; height: 17px; accent-color: #334155; }
+.accuracy-field { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 700; }
 select { padding: 8px; }
 
 .result-section { margin-top: 16px; padding: 16px; }
@@ -139,9 +146,6 @@ footer { padding: 18px 4px 0; color: var(--muted); font-size: .7rem; line-height
   .map-toolbar { align-items: flex-start; }
   .map-actions button { min-height: 40px; min-width: 40px; }
   .map-wrap { aspect-ratio: 1 / 1; min-height: 290px; }
-  .location-row { align-items: stretch; flex-direction: column; }
-  .primary-button { width: 100%; min-height: 48px; }
-  .location-row label { justify-content: space-between; }
   .result-heading { align-items: flex-start; }
   .coordinate-label { max-width: 45%; }
 }

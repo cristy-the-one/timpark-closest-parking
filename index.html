@@ -43,23 +43,17 @@
           <g id="selection-layer"></g>
         </svg>
         <div class="map-hint">Tap a street area to place the location</div>
+        <button id="location-btn" class="map-locate" type="button" aria-label="Use my GPS location" title="Use my GPS location">
+          <img src="icons/icon-192.png" alt="" aria-hidden="true">
+        </button>
       </div>
 
-      <div class="legend" aria-label="Timpark colors">
-        <span><i class="swatch green"></i>Verde (V)</span>
-        <span><i class="swatch red"></i>Roșie (R)</span>
-        <span><i class="swatch yellow"></i>Galbenă (G)</span>
-        <span><i class="swatch blue"></i>Albastră (A)</span>
-      </div>
-
-      <label class="reference-toggle">
-        <input id="reference-layer-toggle" type="checkbox" checked>
-        <span>Show muted OSM reference streets</span>
-      </label>
-
-      <div class="location-row">
-        <button id="location-btn" class="primary-button" type="button">Use my GPS location</button>
-        <label>
+      <div class="map-options">
+        <label class="reference-toggle">
+          <input id="reference-layer-toggle" type="checkbox" checked>
+          <span>Reference streets</span>
+        </label>
+        <label class="accuracy-field">
           GPS accuracy
           <select id="accuracy-select">
             <option value="5">5 m</option>

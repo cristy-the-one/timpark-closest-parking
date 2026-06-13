@@ -610,13 +610,16 @@ function wireControls() {
   document.getElementById("accuracy-select").addEventListener("change", () => {
     if (state.selected) renderCandidates(state.selected, "selected");
   });
-  document.getElementById("location-btn").addEventListener("click", () => {
+  const locationBtn = document.getElementById("location-btn");
+  locationBtn.addEventListener("click", () => {
     if (!navigator.geolocation) {
       summaryEl.textContent = "This browser does not provide GPS location. Tap the map instead.";
       return;
     }
     summaryEl.textContent = "Requesting your GPS location…";
+    locationBtn.classList.add("is-busy");
     navigator.geolocation.getCurrentPosition(position => {
+      locationBtn.classList.remove("is-busy");
       const point = { latitude: position.coords.latitude, longitude: position.coords.longitude };
       document.getElementById("accuracy-select").value = closestAccuracy(position.coords.accuracy);
       if (!pointInsideBounds(point)) {
@@ -627,6 +630,7 @@ function wireControls() {
       zoomToPoint(projected);
       renderCandidates(point, "GPS");
     }, error => {
+      locationBtn.classList.remove("is-busy");
       summaryEl.textContent = error.code === 1
         ? "Location permission was denied. Tap the map or enable location access in browser settings."
         : "The GPS location could not be read. Tap the map instead.";
