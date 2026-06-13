@@ -89,3 +89,22 @@ async function loadZones() {
     return [];
   }
 }
+
+/**
+ * Filter active zones then compute+sort top 5 closest by haversine distance (core logic).
+ * Uses global zones (populated via loadZones). Pure, sync, no side-effects/DOM.
+ * @param {number} userLat
+ * @param {number} userLng
+ * @param {string[]} activeZones e.g. ["0","I","II","III"]
+ * @returns {Array<{street:string, zone:string, spots:number, lat:number, lng:number, distance:number}>} top 5, sorted asc by distance (km, 3 decimals)
+ */
+function filterAndRank(userLat, userLng, activeZones) {
+  const filtered = zones.filter(z => activeZones.includes(z.zone));
+  return filtered
+    .map(z => ({
+      ...z,
+      distance: parseFloat(haversine(userLat, userLng, z.lat, z.lng).toFixed(3))
+    }))
+    .sort((a, b) => a.distance - b.distance)
+    .slice(0, 5);
+}
