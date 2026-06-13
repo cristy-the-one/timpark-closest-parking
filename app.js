@@ -38,3 +38,54 @@ function haversine(lat1, lon1, lat2, lon2) {
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   return R * c;
 }
+
+let zones = [];
+
+async function geocodeAddress(address) {
+  try {
+    if (!address || typeof address !== 'string' || address.trim() === '') {
+      return null;
+    }
+    const query = `${address.trim()}, Timișoara, Romania`;
+    const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ro&q=${encodeURIComponent(query)}`;
+    const response = await fetch(url, {
+      headers: {
+        'User-Agent': 'TimparkClosestParkingFinder/0.1 (educational project; static client-side app)',
+        'Accept': 'application/json'
+      }
+    });
+    if (!response.ok) {
+      throw new Error(`Nominatim responded with ${response.status}`);
+    }
+    const results = await response.json();
+    if (!Array.isArray(results) || results.length === 0) {
+      return null;
+    }
+    const result = results[0];
+    return {
+      lat: parseFloat(result.lat),
+      lng: parseFloat(result.lon),
+      display_name: result.display_name
+    };
+  } catch (error) {
+    console.error('geocodeAddress error for address:', address, error);
+    return null;
+  }
+}
+
+async function loadZones() {
+  try {
+    if (zones.length > 0) {
+      return zones;
+    }
+    const response = await fetch('data/zones.json');
+    if (!response.ok) {
+      throw new Error(`Failed to load zones: ${response.status}`);
+    }
+    zones = await response.json();
+    return zones;
+  } catch (error) {
+    console.error('loadZones error:', error);
+    return [];
+  }
+}
