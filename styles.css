@@ -84,11 +84,10 @@ button:focus-visible, select:focus-visible, #street-map:focus-visible { outline:
 .road.zone-A { stroke: var(--blue); }
 .road.multi-zone { stroke: #7c3aed; }
 .road.nearby { opacity: 1; filter: drop-shadow(0 0 2px rgba(255,255,255,.9)); }
-.candidate-label-path { fill: none; stroke: none; }
 .candidate-label {
   fill: #0f172a;
   stroke: rgba(255, 255, 255, .96);
-  stroke-width: 3px;
+  stroke-width: 1.5px;
   stroke-linejoin: round;
   paint-order: stroke fill;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -96,7 +95,7 @@ button:focus-visible, select:focus-visible, #street-map:focus-visible { outline:
   letter-spacing: .01em;
   pointer-events: none;
 }
-.selection-ring { fill: rgba(255,255,255,.9); stroke: var(--selected); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.selection-ring { fill: none; stroke: var(--selected); stroke-width: 3; vector-effect: non-scaling-stroke; }
 .selection-dot { fill: var(--selected); }
 .map-hint { position: absolute; left: 10px; bottom: 10px; padding: 6px 9px; border-radius: 999px; color: #334155; background: rgba(255,255,255,.9); box-shadow: 0 2px 8px rgba(15,23,42,.12); font-size: .72rem; pointer-events: none; }
 

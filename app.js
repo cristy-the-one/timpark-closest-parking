@@ -132,7 +132,7 @@ function renderReferenceRoads() {
 }
 
 function setViewBox(next) {
-  const minWidth = 120;
+  const minWidth = 10;
   const width = Math.max(minWidth, Math.min(MAP_WIDTH, next.width));
   const height = width * MAP_HEIGHT / MAP_WIDTH;
   const x = Math.max(0, Math.min(MAP_WIDTH - width, next.x));
@@ -140,6 +140,7 @@ function setViewBox(next) {
   state.viewBox = { x, y, width, height };
   svg.setAttribute("viewBox", `${x} ${y} ${width} ${height}`);
   updateCandidateLabelSizing();
+  updateSelectionSizing();
 }
 
 function zoom(factor, center = null) {
@@ -214,10 +215,20 @@ function isAmbiguous(candidates, gpsAccuracy) {
 
 function placeSelection(point) {
   const projected = project(point.longitude, point.latitude);
-  const scale = state.viewBox.width / MAP_WIDTH;
   selectionLayer.innerHTML = `
-    <circle class="selection-ring" cx="${projected.x}" cy="${projected.y}" r="${Math.max(5, 9 * scale)}"></circle>
-    <circle class="selection-dot" cx="${projected.x}" cy="${projected.y}" r="${Math.max(2.2, 3.5 * scale)}"></circle>`;
+    <circle class="selection-ring" cx="${projected.x}" cy="${projected.y}"></circle>
+    <circle class="selection-dot" cx="${projected.x}" cy="${projected.y}"></circle>`;
+  updateSelectionSizing();
+}
+
+// Keep the selection marker a constant on-screen size so it does not balloon into
+// a giant disk when the map is zoomed in.
+function updateSelectionSizing() {
+  const unitsPerPixel = state.viewBox.width / (svg.clientWidth || MAP_WIDTH);
+  const ring = selectionLayer.querySelector(".selection-ring");
+  const dot = selectionLayer.querySelector(".selection-dot");
+  if (ring) ring.setAttribute("r", (11 * unitsPerPixel).toFixed(2));
+  if (dot) dot.setAttribute("r", (3.5 * unitsPerPixel).toFixed(2));
 }
 
 function highlightCandidates(candidates) {
@@ -245,66 +256,192 @@ function readableCoordinates(coordinates) {
   return last.x < first.x ? [...coordinates].reverse() : coordinates;
 }
 
-function labelFeatureForCandidate(candidate) {
-  const candidateIndexes = new Set(candidate.indexes || []);
-  let best = state.features[candidate.featureId];
-  let bestLength = best ? projectedLineLength(best.geometry.coordinates) : 0;
+function projectedPoints(coordinates) {
+  return coordinates.map(([lon, lat]) => project(lon, lat));
+}
 
-  state.features.forEach(feature => {
-    if (feature.properties.osm_name !== candidate.osm_name) return;
-    if (!(feature.properties.indexes || []).some(index => candidateIndexes.has(index))) return;
-    const length = projectedLineLength(feature.geometry.coordinates);
-    if (length > bestLength) {
-      best = feature;
-      bestLength = length;
+// Nearest point on a projected polyline to (sx, sy): its distance and the
+// arc-length fraction along the line (0..1), used to anchor the label.
+function nearestOnProjected(points, sx, sy) {
+  const segments = [];
+  let total = 0;
+  for (let i = 0; i < points.length - 1; i += 1) {
+    const length = Math.hypot(points[i + 1].x - points[i].x, points[i + 1].y - points[i].y);
+    segments.push(length);
+    total += length;
+  }
+  let best = { distance: Infinity, fraction: 0.5 };
+  let accumulated = 0;
+  for (let i = 0; i < points.length - 1; i += 1) {
+    const ax = points[i].x, ay = points[i].y;
+    const dx = points[i + 1].x - ax, dy = points[i + 1].y - ay;
+    const lengthSquared = dx * dx + dy * dy || 1;
+    const t = Math.max(0, Math.min(1, ((sx - ax) * dx + (sy - ay) * dy) / lengthSquared));
+    const distance = Math.hypot(sx - (ax + t * dx), sy - (ay + t * dy));
+    if (distance < best.distance) {
+      best = { distance, fraction: total ? (accumulated + t * segments[i]) / total : 0.5 };
     }
-  });
+    accumulated += segments[i];
+  }
   return best;
 }
 
+// Choose the road geometry to carry a candidate's label: among same-name
+// segments, prefer the longest one that still passes close to the selection,
+// so the label sits near where the user tapped and has room for the text.
+function labelFeatureForCandidate(candidate, selection) {
+  const candidateIndexes = new Set(candidate.indexes || []);
+  const matches = state.features
+    .filter(feature =>
+      feature.properties.osm_name === candidate.osm_name &&
+      (feature.properties.indexes || []).some(index => candidateIndexes.has(index)))
+    .map(feature => {
+      const points = projectedPoints(feature.geometry.coordinates);
+      return {
+        feature,
+        points,
+        length: projectedLineLength(feature.geometry.coordinates),
+        distance: selection ? nearestOnProjected(points, selection.x, selection.y).distance : 0
+      };
+    });
+
+  if (!matches.length) {
+    const fallback = state.features[candidate.featureId];
+    return fallback ? { feature: fallback, points: projectedPoints(fallback.geometry.coordinates) } : null;
+  }
+
+  // Prefer the closest segment that is actually long enough to carry the name
+  // (dense intersections split streets into short ways the label would overflow);
+  // fall back to the longest available when nothing fits.
+  const needed = candidate.osm_name.length * candidateFontSize() * 0.55;
+  const longEnough = matches.filter(match => match.length >= needed);
+  const pool = longEnough.length ? longEnough : matches;
+  pool.sort((a, b) => a.distance - b.distance || b.length - a.length);
+  return pool[0];
+}
+
+// Live geometry for each rendered label, used to re-place/rotate on zoom.
+let candidateLabels = [];
+
 function renderCandidateLabels(candidates) {
   candidateLabelLayer.replaceChildren();
+  candidateLabels = [];
   const labelledNames = new Set();
   const fragment = document.createDocumentFragment();
 
-  candidates.forEach((candidate, rank) => {
+  const selection = state.selected ? project(state.selected.longitude, state.selected.latitude) : null;
+
+  candidates.forEach(candidate => {
     if (labelledNames.has(candidate.osm_name)) return;
-    const feature = labelFeatureForCandidate(candidate);
-    if (!feature) return;
-    const coordinates = readableCoordinates(feature.geometry.coordinates);
+    const chosen = labelFeatureForCandidate(candidate, selection);
+    if (!chosen || !chosen.feature) return;
+    const coordinates = readableCoordinates(chosen.feature.geometry.coordinates);
     labelledNames.add(candidate.osm_name);
 
-    const pathId = `candidate-label-path-${candidate.featureId}-${rank}`;
-    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("id", pathId);
-    path.setAttribute("class", "candidate-label-path");
-    path.setAttribute("d", pathData(coordinates));
+    const points = projectedPoints(coordinates);
+    const segments = [];
+    let total = 0;
+    for (let i = 0; i < points.length - 1; i += 1) {
+      const length = Math.hypot(points[i + 1].x - points[i].x, points[i + 1].y - points[i].y);
+      segments.push(length);
+      total += length;
+    }
+    const fraction = selection ? nearestOnProjected(points, selection.x, selection.y).fraction : 0.5;
 
     const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
     text.setAttribute("class", "candidate-label");
-    text.dataset.labelLength = String(candidate.osm_name.length);
-    const textPath = document.createElementNS("http://www.w3.org/2000/svg", "textPath");
-    textPath.setAttribute("href", `#${pathId}`);
-    textPath.setAttribute("startOffset", "50%");
-    textPath.setAttribute("text-anchor", "middle");
-    textPath.textContent = candidate.osm_name;
-    text.appendChild(textPath);
-    fragment.append(path, text);
+    text.setAttribute("text-anchor", "middle");
+    text.textContent = candidate.osm_name;
+    fragment.append(text);
+    candidateLabels.push({ el: text, points, segments, total, fraction });
   });
 
   candidateLabelLayer.appendChild(fragment);
   updateCandidateLabelSizing();
 }
 
+// On-screen label size in user units: kept at a constant ~10px regardless of zoom.
+function candidateFontSize() {
+  const clientWidth = svg.clientWidth || MAP_WIDTH;
+  const unitsPerPixel = state.viewBox.width / clientWidth;
+  return Math.max(9, Math.min(13, clientWidth / 34)) * unitsPerPixel;
+}
+
 function updateCandidateLabelSizing() {
-  if (!candidateLabelLayer || !svg.clientWidth) return;
-  const unitsPerPixel = state.viewBox.width / svg.clientWidth;
-  const fontSize = Math.max(9, Math.min(13, svg.clientWidth / 34)) * unitsPerPixel;
-  candidateLabelLayer.querySelectorAll(".candidate-label").forEach(label => {
-    label.setAttribute("font-size", fontSize.toFixed(2));
-    label.setAttribute("dy", (-2.5 * unitsPerPixel).toFixed(2));
-    label.style.strokeWidth = `${Math.max(2.2, 3 * unitsPerPixel)}px`;
+  if (!candidateLabelLayer || !svg.clientWidth || !candidateLabels.length) return;
+  const fontSize = candidateFontSize();
+  // Keep the readability halo a small, constant fraction of the glyph height so it
+  // never swells into the letters.
+  const haloWidth = fontSize * 0.16;
+  candidateLabels.forEach(entry => {
+    entry.el.setAttribute("font-size", fontSize.toFixed(2));
+    entry.el.style.strokeWidth = `${haloWidth.toFixed(2)}px`;
+    placeStraightLabel(entry, fontSize);
   });
+  resolveLabelCollisions();
+}
+
+// Point at a given arc length along a projected polyline.
+function pointAtArc(points, segments, total, targetArc) {
+  if (points.length < 2) return points[0];
+  const arc = Math.max(0, Math.min(total, targetArc));
+  let accumulated = 0;
+  for (let i = 0; i < segments.length; i += 1) {
+    if (accumulated + segments[i] >= arc || i === segments.length - 1) {
+      const t = segments[i] ? (arc - accumulated) / segments[i] : 0;
+      return {
+        x: points[i].x + (points[i + 1].x - points[i].x) * t,
+        y: points[i].y + (points[i + 1].y - points[i].y) * t
+      };
+    }
+    accumulated += segments[i];
+  }
+  return points[points.length - 1];
+}
+
+// Draw the label as straight text rotated to the street's general bearing over the
+// span the text covers — instead of snaking it along every curve of the road.
+function placeStraightLabel(entry, fontSize) {
+  const { el, points, segments, total } = entry;
+  let textLength = 0;
+  try { textLength = el.getComputedTextLength(); } catch { /* not measurable yet */ }
+  if (!textLength) textLength = el.textContent.length * fontSize * 0.55;
+
+  const half = total > 0 ? Math.min(textLength / 2, total / 2) : 0;
+  const anchorArc = entry.fraction * total;
+  const centerArc = Math.max(half, Math.min(total - half, anchorArc));
+  const a = pointAtArc(points, segments, total, centerArc - half);
+  const b = pointAtArc(points, segments, total, centerArc + half);
+  const center = pointAtArc(points, segments, total, centerArc);
+
+  let degrees = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+  if (degrees > 90) degrees -= 180;
+  else if (degrees < -90) degrees += 180;
+
+  el.setAttribute("x", "0");
+  el.setAttribute("y", "0");
+  el.setAttribute("dy", (-fontSize * 0.35).toFixed(2)); // lift the text just off the road line
+  el.setAttribute("transform", `translate(${center.x.toFixed(2)} ${center.y.toFixed(2)}) rotate(${degrees.toFixed(2)})`);
+}
+
+// Hide lower-ranked labels that would overlap a higher-ranked one. Labels are in
+// rank order, so the first occupant of a region wins. Uses screen rects so the
+// rotation of each label is accounted for.
+function resolveLabelCollisions() {
+  const labels = candidateLabels.map(entry => entry.el);
+  labels.forEach(label => { label.style.display = ""; });
+  const placed = [];
+  const pad = 2;
+  for (const label of labels) {
+    let r;
+    try { r = label.getBoundingClientRect(); } catch { continue; }
+    if (!r.width) continue;
+    const rect = { x: r.left - pad, y: r.top - pad, w: r.width + pad * 2, h: r.height + pad * 2 };
+    const overlaps = placed.some(p =>
+      rect.x < p.x + p.w && rect.x + rect.w > p.x && rect.y < p.y + p.h && rect.y + rect.h > p.y);
+    if (overlaps) label.style.display = "none";
+    else placed.push(rect);
+  }
 }
 
 function renderCandidates(point, source = "map") {
@@ -317,6 +454,7 @@ function renderCandidates(point, source = "map") {
 
   if (!candidates.length) {
     candidateLabelLayer.replaceChildren();
+    candidateLabels = [];
     summaryEl.textContent = `No bundled Timpark street geometry was found within ${DEFAULT_RADIUS_M} m of this ${source} point.`;
     resultsEl.innerHTML = '<p class="empty-state">Try another point closer to a colored street.</p>';
     return;
@@ -426,7 +564,11 @@ function closestAccuracy(value) {
 }
 
 function zoomToPoint(point) {
-  const width = Math.min(250, state.viewBox.width);
+  // Frame the candidate search neighbourhood so its street labels are large and
+  // separated enough to read. Only ever zoom in, never back out.
+  const radiusUnits = DEFAULT_RADIUS_M * state.projection.scale;
+  const target = Math.max(12, Math.min(120, radiusUnits * 3));
+  const width = Math.min(target, state.viewBox.width);
   setViewBox({ x: point.x - width / 2, y: point.y - width * MAP_HEIGHT / MAP_WIDTH / 2, width });
 }
 
