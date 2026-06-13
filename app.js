@@ -8,10 +8,10 @@ const ZONE_COLORS = {
 };
 
 const TARIFFS = {
-  "0": "0.89 €/h (progressive)",
-  "I": "0.60 €/h",
-  "II": "0.42 €/h",
-  "III": "0.30 €/h"
+  "0": "0.89 lei/h (progressive)",
+  "I": "0.60 lei/h",
+  "II": "0.42 lei/h",
+  "III": "0.30 lei/h"
 };
 
 /**
@@ -149,12 +149,13 @@ function renderResults(list) {
   list.forEach(item => {
     const card = document.createElement('div');
     card.className = 'result-card';
+    card.setAttribute('role', 'article');
     const zone = item.zone;
     const zoneLabelMap = { "0": "Verde (0)", "I": "Roșie (I)", "II": "Galbenă (II)", "III": "Albastră (III)" };
     const zoneLabel = zoneLabelMap[zone] || `Zona ${zone}`;
     const distM = Math.round((item.distance || 0) * 1000);
     const walkMin = Math.max(1, Math.round(distM / (5000 / 60)));
-    const tariffStr = TARIFFS[zone] ? `≈ ${TARIFFS[zone]} (confirm on timpark.ro)` : '';
+    const tariffStr = TARIFFS[zone] ? `≈ ${TARIFFS[zone]} — confirm on timpark.ro` : '';
     const mapsQuery = encodeURIComponent(`${item.street}, Timișoara`);
     const mapsLink = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
     // Use ZONE_COLORS for badge color + .zone-badge class (from styles.css) for padding/border/etc.
@@ -168,6 +169,7 @@ function renderResults(list) {
         <a href="${mapsLink}" target="_blank" rel="noopener noreferrer">Open in Google Maps →</a>
       </div>
     `;
+    card.setAttribute('aria-label', `${zoneLabel} on ${item.street}: ${item.spots} spots, about ${distM} meters away`);
     container.appendChild(card);
   });
 }
@@ -213,11 +215,13 @@ async function initRenderAndListeners() {
   if (activeZones.length === 0) {
     showAllZonesOffMessage();
     updateResultsHeader(activeZones);
+    _callPolishAndResponsive();
     return;
   }
   const top5 = filterAndRank(currentUserLat, currentUserLng, activeZones);
   renderResults(top5);
   updateResultsHeader(activeZones);
+  _callPolishAndResponsive();
 }
 
 if (document.readyState === 'loading') {
@@ -286,6 +290,7 @@ function wireFindAndLocationHandlers() {
 
     // Ensure zone filter listeners remain attached (supports re-use after new search)
     attachZoneListeners();
+    _callPolishAndResponsive();
   });
 
   // "Use my location" handler: navigator.geolocation + reverse geocode, then same compute+render path
@@ -342,6 +347,7 @@ function wireFindAndLocationHandlers() {
         updateResultsHeader(activeZones);
 
         attachZoneListeners();
+        _callPolishAndResponsive();
       },
       (error) => {
         let msg = 'Could not get your location. ';
@@ -362,6 +368,8 @@ function wireFindAndLocationHandlers() {
       }
     );
   });
+  // Polish after wiring (for buttons etc)
+  _callPolishAndResponsive();
 }
 
 // Wire the Step 5 handlers (alongside the existing bootstrap which already handles initRenderAndListeners).
@@ -511,6 +519,8 @@ async function handleMapToggle() {
     mapDiv.classList.remove('hidden');
     mapDiv.style.display = 'block';
     btn.textContent = 'Hide map';
+    btn.setAttribute('aria-expanded', 'true');
+    mapDiv.setAttribute('aria-label', 'Interactive map showing your location and the top parking options');
     const needsInit = !mapInstance;
     if (needsInit) {
       // Clear only the static placeholder on first init
@@ -537,6 +547,8 @@ async function handleMapToggle() {
     mapDiv.classList.add('hidden');
     mapDiv.style.display = 'none';
     btn.textContent = 'Show map';
+    btn.setAttribute('aria-expanded', 'false');
+    mapDiv.removeAttribute('aria-label');
   }
 }
 
@@ -549,12 +561,18 @@ function wireMapToggle() {
   // Avoid duplicate listeners on re-wire
   btn.removeEventListener('click', handleMapToggle);
   btn.addEventListener('click', handleMapToggle);
+  // Accessibility baseline for toggle
+  if (!btn.hasAttribute('aria-expanded')) {
+    btn.setAttribute('aria-expanded', 'false');
+  }
+  btn.setAttribute('aria-controls', 'map');
 }
 
 // Map wiring bootstrap (supports injection and direct load, alongside Step 5)
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', () => {
     wireMapToggle();
+    _callPolishAndResponsive();
     // ensure lastTop5 populated for map if initial render used plain before wrapper (defensive)
     setTimeout(() => {
       if ((!lastTop5 || lastTop5.length === 0) && typeof computeCurrentTop5 === 'function') {
@@ -564,6 +582,7 @@ if (document.readyState === 'loading') {
   });
 } else {
   wireMapToggle();
+  _callPolishAndResponsive();
   setTimeout(() => {
     if ((!lastTop5 || lastTop5.length === 0) && typeof computeCurrentTop5 === 'function') {
       lastTop5 = computeCurrentTop5();
@@ -580,5 +599,98 @@ function showAllZonesOffMessage() {
   lastTop5 = [];
   if (typeof isMapVisible === 'function' && isMapVisible() && mapInstance && typeof updateMap === 'function') {
     updateMap([], { lat: currentUserLat, lng: currentUserLng });
+  }
+  // Ensure polish (live region etc.) remains in effect after direct innerHTML message paths
+  if (typeof _callPolishAndResponsive === 'function') _callPolishAndResponsive();
+}
+
+// --- Task 5 Step 2: Final polish (mobile, accessibility, tariff hints) ---
+// applyAccessibilityPolish: sets ARIA for filters (group + labelled label + individual checkbox labels), results live region,
+// map toggle (controls/expanded) + map container label, focus-visible rings on key controls, card semantics (done in render too).
+// Idempotent; safe to call multiple times. Also sets up one-time responsive resize handler for map.
+function applyAccessibilityPolish() {
+  // 1. Zone filter group + label (role=group, aria-labelledby; id on the text label)
+  const zoneFilterLabel = Array.from(document.querySelectorAll('label')).find(l =>
+    l.textContent && l.textContent.includes('Include zones')
+  );
+  if (zoneFilterLabel) {
+    zoneFilterLabel.id = 'zone-filters-label';
+    const pillsContainer = zoneFilterLabel.nextElementSibling;
+    if (pillsContainer && pillsContainer.classList && pillsContainer.classList.contains('flex')) {
+      pillsContainer.setAttribute('role', 'group');
+      pillsContainer.setAttribute('aria-labelledby', 'zone-filters-label');
+    }
+  }
+
+  // 2. Individual zone checkboxes: explicit aria-label with color/meaning for SR
+  const zoneLabelMap = { "0": "Verde (0) green", "I": "Roșie (I) red", "II": "Galbenă (II) yellow", "III": "Albastră (III) blue" };
+  const zoneCbs = document.querySelectorAll('input[id^="zone-"]');
+  zoneCbs.forEach(cb => {
+    const z = cb.value;
+    const nice = zoneLabelMap[z] || z;
+    if (!cb.hasAttribute('aria-label')) {
+      cb.setAttribute('aria-label', `Include zone ${nice} (uncheck to exclude from results)`);
+    }
+  });
+
+  // 3. Results container: live region for dynamic updates (filter/Find changes announce to SR)
+  const resultsEl = document.getElementById('results');
+  if (resultsEl) {
+    resultsEl.setAttribute('aria-live', 'polite');
+    resultsEl.setAttribute('aria-atomic', 'false');
+    // Optional region role for context
+    if (!resultsEl.hasAttribute('role')) {
+      resultsEl.setAttribute('role', 'region');
+      resultsEl.setAttribute('aria-label', 'Top 5 closest parking results');
+    }
+  }
+
+  // 4. Map toggle button baseline (controls + expanded) + focus styles; map gets label on show (in handler)
+  const mapBtn = document.getElementById('toggle-map');
+  if (mapBtn) {
+    if (!mapBtn.hasAttribute('aria-controls')) {
+      mapBtn.setAttribute('aria-controls', 'map');
+    }
+    if (!mapBtn.hasAttribute('aria-expanded')) {
+      mapBtn.setAttribute('aria-expanded', 'false');
+    }
+    // Ensure visible focus ring (augments existing Tailwind + CSS)
+    if (!mapBtn.className.includes('focus-visible:ring')) {
+      mapBtn.classList.add('focus-visible:outline-none', 'focus-visible:ring-2', 'focus-visible:ring-offset-2', 'focus-visible:ring-blue-500');
+    }
+  }
+
+  // 5. Key buttons + inputs: add focus-visible for keyboard nav visibility (address input already has some)
+  const keyControls = document.querySelectorAll('#find-btn, #location-btn, #toggle-map, input[id^="zone-"]');
+  keyControls.forEach(el => {
+    if (!el.className.includes('focus-visible:ring')) {
+      el.classList.add('focus-visible:outline-none', 'focus-visible:ring-2', 'focus-visible:ring-offset-2', 'focus-visible:ring-blue-500');
+    }
+  });
+
+  // 6. Ensure logical tab order is native (address, Find, Use location, zone pills/checkboxes, results links, map toggle). No tabindex hacks.
+}
+
+let _resizeHandlerAttached = false;
+function setupResponsiveEnhancements() {
+  // JS-driven responsive: ensure Leaflet map resizes correctly on viewport changes (phone rotate, desktop resize)
+  if (_resizeHandlerAttached) return;
+  _resizeHandlerAttached = true;
+  window.addEventListener('resize', () => {
+    if (typeof mapInstance !== 'undefined' && mapInstance && typeof isMapVisible === 'function' && isMapVisible()) {
+      try {
+        mapInstance.invalidateSize();
+      } catch (e) { /* ignore */ }
+    }
+  });
+}
+
+// Call polish + responsive setup from existing bootstrap points (after DOM ready elements exist)
+function _callPolishAndResponsive() {
+  if (typeof applyAccessibilityPolish === 'function') {
+    applyAccessibilityPolish();
+  }
+  if (typeof setupResponsiveEnhancements === 'function') {
+    setupResponsiveEnhancements();
   }
 }
