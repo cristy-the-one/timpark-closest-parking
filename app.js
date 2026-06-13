@@ -194,6 +194,11 @@ function attachZoneListeners() {
 
 function onZoneFilterChange() {
   const activeZones = getActiveZones();
+  if (activeZones.length === 0) {
+    showAllZonesOffMessage();
+    updateResultsHeader(activeZones);
+    return;
+  }
   const top5 = filterAndRank(currentUserLat, currentUserLng, activeZones);
   renderResults(top5);
   updateResultsHeader(activeZones);
@@ -205,6 +210,11 @@ async function initRenderAndListeners() {
   await loadZones();
   attachZoneListeners();
   const activeZones = getActiveZones();
+  if (activeZones.length === 0) {
+    showAllZonesOffMessage();
+    updateResultsHeader(activeZones);
+    return;
+  }
   const top5 = filterAndRank(currentUserLat, currentUserLng, activeZones);
   renderResults(top5);
   updateResultsHeader(activeZones);
@@ -247,7 +257,7 @@ function wireFindAndLocationHandlers() {
     const geo = await geocodeAddress(query);
     if (!geo) {
       if (resultsContainer) {
-        resultsContainer.innerHTML = '<div class="text-sm text-red-600">Could not geocode that address. Try e.g. "Piata Victoriei" or "Piata Victoriei, Timisoara".</div>';
+        resultsContainer.innerHTML = '<div class="text-sm text-red-600">Could not find that address. Try a more specific one or use \'Use my location\'.</div>';
       }
       console.warn('geocodeAddress returned null for query:', query);
       return;
@@ -263,6 +273,13 @@ function wireFindAndLocationHandlers() {
     }
 
     const activeZones = getActiveZones();
+    if (activeZones.length === 0) {
+      showAllZonesOffMessage();
+      updateResultsHeader(activeZones);
+      // Ensure zone filter listeners remain attached (supports re-use after new search)
+      attachZoneListeners();
+      return;
+    }
     const top5 = filterAndRank(currentUserLat, currentUserLng, activeZones);
     renderResults(top5);
     updateResultsHeader(activeZones);
@@ -314,6 +331,12 @@ function wireFindAndLocationHandlers() {
         addressInput.value = resolvedAddress;
 
         const activeZones = getActiveZones();
+        if (activeZones.length === 0) {
+          showAllZonesOffMessage();
+          updateResultsHeader(activeZones);
+          attachZoneListeners();
+          return;
+        }
         const top5 = filterAndRank(currentUserLat, currentUserLng, activeZones);
         renderResults(top5);
         updateResultsHeader(activeZones);
@@ -546,4 +569,16 @@ if (document.readyState === 'loading') {
       lastTop5 = computeCurrentTop5();
     }
   }, 60);
+}
+
+// --- Task 5 Step 1: Edge case handling and messages (appended per plan; no prior bodies altered except safe minimal guards in onZone/init/Find/Location paths to hook the all-zones-off case + map sync; empty/geocode/location messages already present and made consistent) ---
+function showAllZonesOffMessage() {
+  const container = document.getElementById('results');
+  if (container) {
+    container.innerHTML = '<div class="text-sm text-slate-500">Please select at least one zone to see results.</div>';
+  }
+  lastTop5 = [];
+  if (typeof isMapVisible === 'function' && isMapVisible() && mapInstance && typeof updateMap === 'function') {
+    updateMap([], { lat: currentUserLat, lng: currentUserLng });
+  }
 }
