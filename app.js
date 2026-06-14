@@ -514,7 +514,7 @@ function renderCandidates(point, source = "map") {
     return;
   }
 
-  copyStatusEl.textContent = "Tap a result to copy its name + coordinates for Google Maps and drop a destination pin.";
+  copyStatusEl.textContent = "Tap a result to open it in Google Maps and drop a destination pin.";
 
   const ambiguous = isAmbiguous(candidates, gpsAccuracy);
   summaryEl.textContent = ambiguous
@@ -528,21 +528,22 @@ function renderCandidates(point, source = "map") {
     const timparkNames = (item.timpark_names || []).join(" / ");
     const scorePercent = Math.round(item.name_score * 100);
     const confidencePercent = Math.round(item.confidence * 100);
-    return `<article class="result-card" style="--zone-color:${zoneColor(prefixes)}" data-candidate-index="${index}" role="button" tabindex="0" title="Tap to copy the name + coordinates and drop a destination pin">
+    return `<article class="result-card" style="--zone-color:${zoneColor(prefixes)}" data-candidate-index="${index}" role="button" tabindex="0" title="Tap to open this point in Google Maps and drop a destination pin">
       <div class="result-top">
         <div><h3>${index + 1}. ${escapeHtml(item.osm_name)}</h3><p>Timpark: ${escapeHtml(timparkNames)}</p></div>
         <span class="distance">${Math.round(item.distanceM)} m</span>
       </div>
       <div class="badges"><span class="badge">${escapeHtml(labels)}</span><span class="badge">${escapeHtml(indexes)}</span></div>
       <div class="evidence">Confidence ${confidencePercent}% · name evidence ${scorePercent}% · OSM ${escapeHtml(item.highway)} · way ${escapeHtml(item.osm_id)}</div>
-      <div class="result-action"><span class="copy-icon" aria-hidden="true">📋</span> Copy for Google Maps &amp; mark destination</div>
+      <div class="result-action"><span class="copy-icon" aria-hidden="true">📍</span> Open in Google Maps</div>
     </article>`;
   }).join("");
 }
 
-// Copy a candidate's name + the nearest road point to the clipboard (ready to
-// paste into Google Maps) and drop the destination pin there.
-async function copyCandidateDestination(index) {
+// Open Google Maps at the nearest road point for a candidate, and drop the local
+// destination pin there. Runs synchronously so the click gesture is preserved
+// (mobile browsers block window.open if it happens after an await).
+function selectCandidateDestination(index) {
   const candidate = state.candidates[index];
   if (!candidate || !state.selected) return;
   const feature = state.features[candidate.featureId];
@@ -557,29 +558,13 @@ async function copyCandidateDestination(index) {
 
   const lat = nearest.lat.toFixed(6);
   const lon = nearest.lon.toFixed(6);
-  const text = `${candidate.osm_name} ${lat},${lon}`;
-  try {
-    await copyToClipboard(text);
-    copyStatusEl.textContent = `Copied “${text}” — paste it into Google Maps.`;
-  } catch {
-    copyStatusEl.textContent = `Destination marked. Copy manually: ${text}`;
+  const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${lat},${lon}`)}`;
+  const opened = window.open(url, "_blank", "noopener");
+  if (opened) {
+    copyStatusEl.textContent = `Opening Google Maps at ${candidate.osm_name} (${lat}, ${lon})…`;
+  } else {
+    copyStatusEl.innerHTML = `Open in Google Maps: <a href="${url}" target="_blank" rel="noopener">${escapeHtml(candidate.osm_name)} (${lat}, ${lon})</a>`;
   }
-}
-
-function copyToClipboard(text) {
-  if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(text);
-  return new Promise((resolve, reject) => {
-    const area = document.createElement("textarea");
-    area.value = text;
-    area.setAttribute("readonly", "");
-    area.style.position = "fixed";
-    area.style.opacity = "0";
-    document.body.appendChild(area);
-    area.select();
-    const ok = document.execCommand("copy");
-    document.body.removeChild(area);
-    ok ? resolve() : reject(new Error("copy failed"));
-  });
 }
 
 function escapeHtml(value) {
@@ -702,14 +687,14 @@ function wireMapInteraction() {
 function wireControls() {
   resultsEl.addEventListener("click", event => {
     const card = event.target.closest(".result-card");
-    if (card) copyCandidateDestination(Number(card.dataset.candidateIndex));
+    if (card) selectCandidateDestination(Number(card.dataset.candidateIndex));
   });
   resultsEl.addEventListener("keydown", event => {
     if (event.key !== "Enter" && event.key !== " ") return;
     const card = event.target.closest(".result-card");
     if (!card) return;
     event.preventDefault();
-    copyCandidateDestination(Number(card.dataset.candidateIndex));
+    selectCandidateDestination(Number(card.dataset.candidateIndex));
   });
   document.getElementById("zoom-in").addEventListener("click", () => zoom(0.72));
   document.getElementById("zoom-out").addEventListener("click", () => zoom(1.35));
