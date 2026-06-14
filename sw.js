@@ -6,7 +6,7 @@
 // assets use stale-while-revalidate (instant load + offline, refreshed in the
 // background), and navigations are network-first so a new deploy shows up as
 // soon as you are online.
-const CACHE_VERSION = "timpark-v4";
+const CACHE_VERSION = "timpark-v5";
 
 const ASSETS = [
   "index.html",

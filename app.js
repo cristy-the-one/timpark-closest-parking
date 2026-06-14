@@ -559,10 +559,18 @@ function selectCandidateDestination(index) {
   const lat = nearest.lat.toFixed(6);
   const lon = nearest.lon.toFixed(6);
   const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${lat},${lon}`)}`;
+  copyStatusEl.textContent = `Opening Google Maps at ${candidate.osm_name} (${lat}, ${lon})…`;
+
+  // Installed PWA: navigate in place so the Maps universal link hands off to the
+  // app without leaving a stranded blank Safari tab behind. Plain browser tab:
+  // open a new tab so this app is preserved.
+  const standalone = window.matchMedia?.("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (standalone) {
+    window.location.href = url;
+    return;
+  }
   const opened = window.open(url, "_blank", "noopener");
-  if (opened) {
-    copyStatusEl.textContent = `Opening Google Maps at ${candidate.osm_name} (${lat}, ${lon})…`;
-  } else {
+  if (!opened) {
     copyStatusEl.innerHTML = `Open in Google Maps: <a href="${url}" target="_blank" rel="noopener">${escapeHtml(candidate.osm_name)} (${lat}, ${lon})</a>`;
   }
 }
