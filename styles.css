@@ -99,6 +99,8 @@ button:focus-visible, select:focus-visible, #street-map:focus-visible { outline:
 }
 .selection-ring { fill: none; stroke: var(--selected); stroke-width: 3; vector-effect: non-scaling-stroke; }
 .selection-dot { fill: var(--selected); }
+.destination-pin { fill: #ea4335; stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; paint-order: stroke; }
+.destination-hole { fill: #fff; }
 .map-hint { position: absolute; left: 10px; bottom: 10px; padding: 6px 9px; border-radius: 999px; color: #334155; background: rgba(255,255,255,.9); box-shadow: 0 2px 8px rgba(15,23,42,.12); font-size: .72rem; pointer-events: none; }
 
 .map-locate {
@@ -124,8 +126,16 @@ select { padding: 8px; }
 .result-section { margin-top: 16px; padding: 16px; }
 .coordinate-label { color: var(--muted); font-size: .72rem; text-align: right; }
 .decision-summary { margin: 13px 0; padding: 11px 12px; border-radius: 10px; background: #f1f5f9; color: #334155; font-size: .86rem; line-height: 1.45; }
+.copy-status { margin: 0 0 11px; min-height: 1.1em; color: #0369a1; font-size: .76rem; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+.copy-status:empty { display: none; }
 .results { display: grid; gap: 9px; }
-.result-card { border: 1px solid #dbe4ee; border-left: 5px solid var(--zone-color, #64748b); border-radius: 12px; padding: 12px; background: #fff; }
+.result-card { border: 1px solid #dbe4ee; border-left: 5px solid var(--zone-color, #64748b); border-radius: 12px; padding: 12px; background: #fff; cursor: pointer; transition: box-shadow .15s, border-color .15s, transform .05s; }
+.result-card:hover { border-color: #b9c8da; box-shadow: 0 6px 16px rgba(15, 23, 42, .08); }
+.result-card:active { transform: translateY(1px); }
+.result-card:focus-visible { outline: 3px solid rgba(14, 165, 233, .4); outline-offset: 2px; }
+.result-card.is-destination { border-color: #ea4335; box-shadow: 0 0 0 2px rgba(234, 67, 53, .35); }
+.result-action { margin-top: 9px; padding-top: 8px; border-top: 1px solid #edf2f7; color: #0369a1; font-size: .74rem; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+.result-action .copy-icon { font-weight: 400; }
 .result-top { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
 .result-card h3 { margin: 0; font-size: 1rem; }
 .result-card p { margin: 5px 0 0; color: #526071; font-size: .78rem; line-height: 1.4; }

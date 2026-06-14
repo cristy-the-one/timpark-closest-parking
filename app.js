@@ -28,7 +28,8 @@ const state = {
   moved: false,
   selected: null,
   candidates: [],
-  candidateIds: new Set()
+  candidateIds: new Set(),
+  destination: null
 };
 
 const svg = document.getElementById("street-map");
@@ -36,11 +37,13 @@ const referenceRoadLayer = document.getElementById("reference-road-layer");
 const roadLayer = document.getElementById("road-layer");
 const candidateLabelLayer = document.getElementById("candidate-label-layer");
 const selectionLayer = document.getElementById("selection-layer");
+const destinationLayer = document.getElementById("destination-layer");
 const mapWrap = document.getElementById("map-wrap");
 const statusEl = document.getElementById("map-status");
 const resultsEl = document.getElementById("results");
 const summaryEl = document.getElementById("decision-summary");
 const coordinateEl = document.getElementById("coordinate-label");
+const copyStatusEl = document.getElementById("copy-status");
 
 function zonePrefixes(indexes) {
   return [...new Set((indexes || []).map(index => index.charAt(0)).filter(prefix => ZONE[prefix]))];
@@ -141,6 +144,7 @@ function setViewBox(next) {
   svg.setAttribute("viewBox", `${x} ${y} ${width} ${height}`);
   updateCandidateLabelSizing();
   updateSelectionSizing();
+  drawDestination();
 }
 
 function zoom(factor, center = null) {
@@ -229,6 +233,54 @@ function updateSelectionSizing() {
   const dot = selectionLayer.querySelector(".selection-dot");
   if (ring) ring.setAttribute("r", (11 * unitsPerPixel).toFixed(2));
   if (dot) dot.setAttribute("r", (3.5 * unitsPerPixel).toFixed(2));
+}
+
+// Drop / clear the teardrop destination pin at a geographic point. The pin's tip
+// sits exactly on the coordinate and stays a constant on-screen size on zoom.
+function placeDestination(lat, lon) {
+  state.destination = { lat, lon };
+  drawDestination();
+}
+
+function clearDestination() {
+  state.destination = null;
+  if (destinationLayer) destinationLayer.replaceChildren();
+}
+
+function drawDestination() {
+  if (!destinationLayer) return;
+  if (!state.destination) { destinationLayer.replaceChildren(); return; }
+  const point = project(state.destination.lon, state.destination.lat);
+  const unitsPerPixel = state.viewBox.width / (svg.clientWidth || MAP_WIDTH);
+  const scale = (30 * unitsPerPixel) / 24; // ~30px tall pin, drawn in a 24-unit box
+  const tx = point.x - 12 * scale; // pin tip is at (12, 22) in the local box
+  const ty = point.y - 22 * scale;
+  destinationLayer.innerHTML = `
+    <g transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${scale.toFixed(4)})">
+      <path class="destination-pin" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"></path>
+      <circle class="destination-hole" cx="12" cy="9" r="2.6"></circle>
+    </g>`;
+}
+
+// Nearest point (lon/lat) on a candidate's road line to the selected coordinate.
+function nearestPointOnFeature(point, coordinates) {
+  let best = { lon: point.longitude, lat: point.latitude, distance: Infinity };
+  for (let i = 0; i < coordinates.length - 1; i += 1) {
+    const candidate = nearestPointOnSegment(point, coordinates[i], coordinates[i + 1]);
+    if (candidate.distance < best.distance) best = candidate;
+  }
+  return best;
+}
+
+function nearestPointOnSegment(point, start, end) {
+  const [px, py] = localXY(point.longitude, point.latitude, point.latitude);
+  const [ax, ay] = localXY(start[0], start[1], point.latitude);
+  const [bx, by] = localXY(end[0], end[1], point.latitude);
+  const dx = bx - ax, dy = by - ay;
+  const t = (dx === 0 && dy === 0) ? 0 : Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)));
+  const distance = Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+  // Interpolate the geographic coordinate by the same parameter (segments are short).
+  return { lon: start[0] + (end[0] - start[0]) * t, lat: start[1] + (end[1] - start[1]) * t, distance };
 }
 
 function highlightCandidates(candidates) {
@@ -449,6 +501,8 @@ function renderCandidates(point, source = "map") {
   const candidates = findCandidates(point, gpsAccuracy);
   state.selected = point;
   placeSelection(point);
+  clearDestination();
+  copyStatusEl.textContent = "";
   highlightCandidates(candidates);
   coordinateEl.textContent = `${point.latitude.toFixed(6)}, ${point.longitude.toFixed(6)}`;
 
@@ -459,6 +513,8 @@ function renderCandidates(point, source = "map") {
     resultsEl.innerHTML = '<p class="empty-state">Try another point closer to a colored street.</p>';
     return;
   }
+
+  copyStatusEl.textContent = "Tap a result to copy its name + coordinates for Google Maps and drop a destination pin.";
 
   const ambiguous = isAmbiguous(candidates, gpsAccuracy);
   summaryEl.textContent = ambiguous
@@ -472,15 +528,58 @@ function renderCandidates(point, source = "map") {
     const timparkNames = (item.timpark_names || []).join(" / ");
     const scorePercent = Math.round(item.name_score * 100);
     const confidencePercent = Math.round(item.confidence * 100);
-    return `<article class="result-card" style="--zone-color:${zoneColor(prefixes)}">
+    return `<article class="result-card" style="--zone-color:${zoneColor(prefixes)}" data-candidate-index="${index}" role="button" tabindex="0" title="Tap to copy the name + coordinates and drop a destination pin">
       <div class="result-top">
         <div><h3>${index + 1}. ${escapeHtml(item.osm_name)}</h3><p>Timpark: ${escapeHtml(timparkNames)}</p></div>
         <span class="distance">${Math.round(item.distanceM)} m</span>
       </div>
       <div class="badges"><span class="badge">${escapeHtml(labels)}</span><span class="badge">${escapeHtml(indexes)}</span></div>
       <div class="evidence">Confidence ${confidencePercent}% · name evidence ${scorePercent}% · OSM ${escapeHtml(item.highway)} · way ${escapeHtml(item.osm_id)}</div>
+      <div class="result-action"><span class="copy-icon" aria-hidden="true">📋</span> Copy for Google Maps &amp; mark destination</div>
     </article>`;
   }).join("");
+}
+
+// Copy a candidate's name + the nearest road point to the clipboard (ready to
+// paste into Google Maps) and drop the destination pin there.
+async function copyCandidateDestination(index) {
+  const candidate = state.candidates[index];
+  if (!candidate || !state.selected) return;
+  const feature = state.features[candidate.featureId];
+  const nearest = feature
+    ? nearestPointOnFeature(state.selected, feature.geometry.coordinates)
+    : { lat: state.selected.latitude, lon: state.selected.longitude };
+
+  placeDestination(nearest.lat, nearest.lon);
+  resultsEl.querySelectorAll(".result-card").forEach(card => {
+    card.classList.toggle("is-destination", card.dataset.candidateIndex === String(index));
+  });
+
+  const lat = nearest.lat.toFixed(6);
+  const lon = nearest.lon.toFixed(6);
+  const text = `${candidate.osm_name} ${lat},${lon}`;
+  try {
+    await copyToClipboard(text);
+    copyStatusEl.textContent = `Copied “${text}” — paste it into Google Maps.`;
+  } catch {
+    copyStatusEl.textContent = `Destination marked. Copy manually: ${text}`;
+  }
+}
+
+function copyToClipboard(text) {
+  if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(text);
+  return new Promise((resolve, reject) => {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(area);
+    ok ? resolve() : reject(new Error("copy failed"));
+  });
 }
 
 function escapeHtml(value) {
@@ -601,6 +700,17 @@ function wireMapInteraction() {
 }
 
 function wireControls() {
+  resultsEl.addEventListener("click", event => {
+    const card = event.target.closest(".result-card");
+    if (card) copyCandidateDestination(Number(card.dataset.candidateIndex));
+  });
+  resultsEl.addEventListener("keydown", event => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const card = event.target.closest(".result-card");
+    if (!card) return;
+    event.preventDefault();
+    copyCandidateDestination(Number(card.dataset.candidateIndex));
+  });
   document.getElementById("zoom-in").addEventListener("click", () => zoom(0.72));
   document.getElementById("zoom-out").addEventListener("click", () => zoom(1.35));
   document.getElementById("reset-map").addEventListener("click", () => setViewBox({ x: 0, y: 0, width: MAP_WIDTH, height: MAP_HEIGHT }));
